@@ -1,26 +1,32 @@
 # Bounce Factory
 
-เกมอาร์เคดแนวตั้งบนมือถือ ยิงลูกบอลเด้งชนบล็อก เก็บเหรียญ อัปเกรด แล้วลุย Wave ต่อไป
+เกมอาร์เคดแนวตั้งบนมือถือ ในโรงงานที่ทุกอย่างมีชีวิตและกำลังจ้องลูกบอล
+ยิงลูกบอล แตะเพื่อดึงมันกลางอากาศ ทำลายบล็อก ปลุก Fever ล้มบอสตาเดียว แล้วลุยโลกต่อไป
 เป็นเว็บ static ล้วน ไม่มีขั้นตอน build
 
 **เล่น:** https://yahahahau.github.io/Bounce-Factory-Game/
+เวอร์ชันก่อนอัปเดตใหญ่อยู่ที่ branch `classic`
 
 ## โครงสร้าง
 
 ```
 index.html                 หน้าเกม (อยู่ที่ root)
-assets/css/style.css       หน้าตาทั้งหมด
+assets/css/style.css       หน้าตาของเกม (สีเปลี่ยนตามโลกผ่านตัวแปร --frame, --field ฯลฯ)
+assets/css/chat.css        หน้าตาแชท BOBAI
+assets/fonts/              ฟอนต์ Mali (ไทย + อังกฤษ, SIL OFL)
 assets/local-preview.js    ใช้เฉพาะตอนดับเบิลคลิกเปิด index.html (file://) บนเว็บจริงไม่ถูกโหลด
 audio/                     เพลงและเสียงเอฟเฟกต์
 sprites/                   sprite sheet (PNG) + ตำแหน่งเฟรม (XML)
 game/lib/matter.min.js     ฟิสิกส์ Matter.js 0.19.0
 game/assets.js             path ของไฟล์ทั้งหมดรวมไว้ที่นี่
-game/core.js               ค่าพื้นฐานและระบบเซฟ (localStorage)
+game/core.js               ระบบเซฟ (localStorage) และข้อความในเกม EN/TH
 game/audio.js              ระบบเสียง
 game/impact.js             เอฟเฟกต์ตอนชน
 game/coin-icon.js          ไอคอนเหรียญหมุนบน HUD
-game/bobai-chat.js         ผู้ช่วย BOBAI และข้อความ EN/TH
-game/game.js               อัปเกรด ฟิสิกส์ Wave การควบคุม และการวาดภาพ
+game/bobai-chat.js         ผู้ช่วย BOBAI และข้อความแชท EN/TH
+game/art.js                งานวาด: โลก บล็อก ดวงตา บอส สกิน เปลือกตา
+game/game.js               กติกา ฟิสิกส์ Wave บอส Fever การควบคุม และลูปหลัก
+game/ui.js                 โหลอัปเกรด ปุ่มลูกตา ภารกิจ สกิน เมนูหยุด
 tools/build-local-preview.py   สร้าง assets/local-preview.js ใหม่หลังแก้ไฟล์เสียงหรือ XML
 ```
 

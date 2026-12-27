@@ -3,24 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta name="theme-color" content="#f2508f">
 <title>Bounce Factory</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='12' fill='%23fff' stroke='%231c1233' stroke-width='3'/%3E%3Ccircle cx='18' cy='15' r='7' fill='%23f2508f' stroke='%231c1233' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='15' r='3' fill='%231c1233'/%3E%3C/svg%3E">
 <link href="assets/css/style.css" rel="stylesheet">
+<link href="assets/css/chat.css" rel="stylesheet">
 </head>
 <body>
 <div id="app">
  <header>
   <div class="coins"><span class="coin" id="coinBox"><canvas id="coinIcon"></canvas></span><span id="coins">0</span></div>
-  <div id="combo">COMBO x0</div>
-  <div class="hr"><div class="wave" id="wave">WAVE 1</div><button id="pz" aria-label="Pause"><i></i></button></div>
+  <div class="wv"><b id="wave">Wave 1</b><span id="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="bs"></i></span></div>
+  <button id="pz" type="button" data-ga="pause" aria-label="Pause"><i></i></button>
  </header>
- <div class="field"><canvas id="cv"></canvas><div id="hint">ลากเพื่อเล็ง · ปล่อยเพื่อยิง</div>
-  <div id="ov"><div class="pn"><h2>PAUSED</h2><button id="rsm">RESUME</button><button id="prs">RESTART RUN</button><button class="tg" id="tm">MUSIC <b>ON</b></button><button class="tg" id="ts">SOUND FX <b>ON</b></button></div></div></div>
+ <div class="field"><canvas id="cv"></canvas><div id="hint"></div><div id="toast" role="status"></div></div>
  <footer>
+  <div class="hump" aria-hidden="true"></div>
+  <div class="row">
+   <button id="chatBtn" class="tool" type="button" aria-label="Open BOBAI chat"><canvas id="bobIcon"></canvas><span>BOBAI</span></button>
+   <button id="auto" class="tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.4 4.6M4.5 12a7.5 7.5 0 0 1 13.4-4.6"/><path d="M18.5 3.5v4.3h-4.300M5.5 20.5v-4.3h4.3"/></svg><span data-g="auto">Auto</span></button>
+   <button id="go" type="button" data-ga="launch" aria-label="Launch"><span class="ball"><span id="iris"><i></i></span><span class="lid a"></span><span class="lid b"></span></span><span class="lb" data-g="launch">Launch</span></button>
+   <button id="goalBtn" class="tool" type="button"><svg viewBox="0 0 24 24"><path d="M6 21V4c3-2 6 2 12 0v9c-6 2-9-2-12 0"/></svg><span data-g="goals">Goals</span><em id="goalN">0</em></button>
+   <button id="skinBtn" class="tool" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10v.5M15.5 10v.5M8.5 14.500c2 2 5 2 7 0"/></svg><span data-g="skins">Skins</span></button>
+  </div>
   <div class="ups" id="ups"></div>
-  <div class="row"><button id="chatBtn" aria-label="Open BOBAI chat" title="Open BOBAI chat"><svg viewBox="0 0 24 24"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M8 10h8M8 13.5h5"/></svg></button><button id="auto">AUTO</button><button id="rs">RESET</button><button id="go">LAUNCH</button></div>
  </footer>
 </div>
+
+<div id="ov"><div class="pn" role="dialog" aria-modal="true"><h2 data-g="paused">Paused</h2>
+ <button id="rsm" type="button" data-g="resume">Resume</button>
+ <button id="tm" class="tg" type="button" role="switch"><span>Music</span><i></i></button><button id="ts" class="tg" type="button" role="switch"><span>Sound</span><i></i></button><button id="th" class="tg" type="button" role="switch"><span>Vibration</span><i></i></button>
+ <div id="lang"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="th" lang="th">ไทย</button></div>
+ <button id="prs" type="button">Restart wave</button></div></div>
+
+<div id="sheet" aria-hidden="true"><div id="shBack"></div><section role="dialog" aria-modal="true"><header><h2 id="shTitle">Goals</h2><button id="shClose" type="button" data-ga="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="shBody"></div></section></div>
 
 <div id="chat" aria-hidden="true" lang="en">
  <div id="chBg" aria-hidden="true"><div class="bg-surf"></div><div class="bg-tilt"><div class="bg-chk"></div></div></div>
@@ -54,6 +70,8 @@
 <script src="game/impact.js"></script>
 <script src="game/coin-icon.js"></script>
 <script src="game/bobai-chat.js"></script>
+<script src="game/art.js"></script>
 <script src="game/game.js"></script>
+<script src="game/ui.js"></script>
 </body>
 </html>
