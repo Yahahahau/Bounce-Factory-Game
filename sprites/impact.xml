@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="Impact .png" width="6883" height="1340">
+	<SubTexture name="impact effects /impact effects _01" x="4891" y="1" width="1991" height="1338" frameX="-33" frameY="-244" frameWidth="2048" frameHeight="2048"/>
+	<SubTexture name="impact effects /impact effects _02" x="845" y="1" width="2008" height="1226" frameX="-23" frameY="-187" frameWidth="2048" frameHeight="2048"/>
+	<SubTexture name="impact effects /impact effects _03" x="2856" y="1" width="2032" height="1279" frameX="-9" frameY="-84" frameWidth="2048" frameHeight="2048"/>
+	<SubTexture name="impact effects /impact effects _04" x="2856" y="1" width="2032" height="1279" frameX="-9" frameY="-84" frameWidth="2048" frameHeight="2048"/>
+	<SubTexture name="impact effects /impact effects _05" x="5" y="1" width="837" height="515" frameX="-251" frameY="-22" frameWidth="2048" frameHeight="2048"/>
+	<SubTexture name="impact effects /impact effects _06" x="5" y="1" width="837" height="515" frameX="-251" frameY="-22" frameWidth="2048" frameHeight="2048"/>
+	<SubTexture name="impact effects /impact effects _07" x="1" y="1" width="1" height="1" frameX="-0" frameY="-0" frameWidth="2048" frameHeight="2048"/>
+	<SubTexture name="impact effects /impact effects _08" x="1" y="1" width="1" height="1" frameX="-0" frameY="-0" frameWidth="2048" frameHeight="2048"/>
+</TextureAtlas>
