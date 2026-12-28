@@ -20,7 +20,7 @@ function stars(x,y,n,r,c){emit(n,p=>{p.k=4;p.x=x+rnd(-r,r);p.y=y+rnd(-r,r);p.vx=
 function ring(x,y,r,c,w,f){take(RG,1,o=>{o.x=x;o.y=y;o.r=r;o.c=c||'';o.w=w||3;o.f=f||0;o.d=r>70?.032:.055})}
 function glow(x,y,r,c,d){take(GL,1,o=>{o.x=x;o.y=y;o.r=r;o.c=c;o.d=d||.1})}
 function rays(x,y,r,n,c){if(calm())return;take(RY,1,o=>{o.x=x;o.y=y;o.r=r;o.n=n;o.a=Math.random()*6;o.c=c})}
-function pop(x,y,t,z){take(TX,1,o=>{o.x=Math.max(40,Math.min(W-40,x));o.y=y;o.t=t;o.z=z})}
+function pop(x,y,t,z,c){take(TX,1,o=>{o.x=Math.max(40,Math.min(W-40,x));o.y=y;o.t=t;o.z=z;o.c=c||'';o.big=z>=28;o.hit=0;o.r=o.big?rnd(-.035,.035):rnd(-.11,.11);o.d=o.big?1/84:1/50})}
 function flash(c,a){if(!calm()){flashC=c;flashA=Math.max(flashA,a)}}
 /* jagged bolt between two points */
 function bolt(x0,y0,x1,y1,c,w){
@@ -62,7 +62,7 @@ function feverFx(){
  for(let i=0;i<4;i++)ring(LX,LY,120+i*130,i%2?'#ffd23e':'#ffffff',9);rays(LX,LY,H,20,'#ffffff');flash('#ffffff',.5);
  sparks(LX,LY,-1.57,1.2,90,8,24,'#ffd23e');stars(W/2,H*.36,18,120,'#ffffff');for(let i=0;i<5;i++)bolt(LX,LY,rnd(20,W-20),rnd(10,H*.5),'#ffffff',4);
 }
-function clearFx(){for(let i=0;i<5;i++)setTimeout(()=>{if(phase!=='clear')return;const x=rnd(50,W-50),y=rnd(60,H*.5),c=[HOT,WD.main,TILE.c,TILE.b,TILE.s][i];ring(x,y,70,c,5);glow(x,y,70,c,.06);sparks(x,y,0,3.15,38,3,12,c);stars(x,y,6,40,c)},i*130)}
+function clearFx(){for(let i=0;i<5;i++)later(i*130,()=>{if(phase!=='clear')return;const x=rnd(50,W-50),y=rnd(60,H*.5),c=[HOT,WD.main,TILE.c,TILE.b,TILE.s][i];ring(x,y,70,c,5);glow(x,y,70,c,.06);sparks(x,y,0,3.15,38,3,12,c);stars(x,y,6,40,c)})}
 function drainFx(x){sparks(x,H+4,-1.57,.7,26,3,11,HOT);ring(x,H+6,42,HOT,4);smoke(x,H+2,5,14,lift(HOT,.5))}
 
 /* ---------- simulation, 60 Hz ---------- */
@@ -72,11 +72,19 @@ function fxStep(){
   p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.d;p.a+=p.w;
   if(p.k===0||p.k===1){p.vx*=.965;p.vy*=.965;if(p.x<1||p.x>W-1){p.vx*=-.6;p.x=p.x<1?1:W-1}if(p.y>H-2&&p.vy>0&&p.k===1){p.vy*=-.45;p.vx*=.7;p.y=H-2;p.w*=.6}}
   else if(p.k===2){p.vx+=Math.sin(simN*.2+p.w)*.05;p.a=0}else{p.vx*=.93;p.vy*=.93}}
- for(const o of TX)if(o.l>0)o.l-=o.z>24?.013:.02;
+ popStep();for(const o of TX)if(o.l>0)o.l-=o.d;
  for(const o of RG)if(o.l>0)o.l-=o.d;for(const o of GL)if(o.l>0)o.l-=o.d;for(const o of RY)if(o.l>0)o.l-=.06;for(const o of LT)if(o.l>0)o.l-=.1;
  for(const o of EF){if(o.l<=0)continue;o.vy+=.26;o.vx*=.985;o.x+=o.vx;o.y+=o.vy;o.a+=o.w;if(o.y>H-6&&o.vy>0){o.vy*=-.42;o.y=H-6;o.w*=.6}o.l-=.02}
  for(const o of CF){if(o.l<=0)continue;o.d+=.028;if(o.d>=1){o.l=0;coinLand()}}
  flashA*=.8;if(flashA<.01)flashA=0;
+}
+/* move every effect by s steps. Drawing shifts them back between the last two steps and then returns them */
+function fxShift(s){
+ if(!s)return;
+ for(const p of PS)if(p.l>0){p.x+=p.vx*s;p.y+=p.vy*s;p.l-=p.d*s;if(p.k!==2)p.a+=p.w*s}
+ for(const o of EF)if(o.l>0){o.x+=o.vx*s;o.y+=o.vy*s;o.a+=o.w*s;o.l-=.02*s}
+ for(const o of TX)if(o.l>0)o.l-=o.d*s;for(const o of RG)if(o.l>0)o.l-=o.d*s;for(const o of GL)if(o.l>0)o.l-=o.d*s;for(const o of RY)if(o.l>0)o.l-=.06*s;for(const o of LT)if(o.l>0)o.l-=.1*s;
+ for(const o of CF)if(o.l>0)o.d+=.028*s;
 }
 function fxClear(){for(const a of [PS,TX,RG,CF,EF,GL,RY,LT])a.forEach(o=>o.l=0);flashA=0}
 
@@ -89,12 +97,12 @@ function fxUnder(){                                           /* light and smoke
  for(const p of PS){if(p.l<=0||p.k!==3)continue;const r=p.s*(1.9-p.l*.9);ctx.globalAlpha=Math.min(1,p.l)*.5;ctx.drawImage(glowSprite(p.c),p.x-r,p.y-r,r*2,r*2)}
  ctx.globalCompositeOperation=add?'lighter':'source-over';
  for(const o of GL){if(o.l<=0)continue;const r=o.r*(1.25-.25*o.l);ctx.globalAlpha=o.l*(add?.95:.8);ctx.drawImage(glowSprite(o.c),o.x-r,o.y-r,r*2,r*2)}
- for(const o of RY){if(o.l<=0)continue;const e=1-o.l*o.l,r0=o.r*e*.35,r1=o.r*(.35+.75*e);ctx.globalAlpha=o.l*(add?.75:.6);ctx.fillStyle=o.c;ctx.beginPath();for(let i=0;i<o.n;i++){const a=o.a+i/o.n*6.2832,q=r1*(i%2?.62:1),w=.05*o.l+.012;ctx.moveTo(o.x+Math.cos(a)*r0,o.y+Math.sin(a)*r0);ctx.lineTo(o.x+Math.cos(a-w)*q,o.y+Math.sin(a-w)*q);ctx.lineTo(o.x+Math.cos(a+w)*q,o.y+Math.sin(a+w)*q)}ctx.fill()}
+ for(const o of RY){if(o.l<=0)continue;const e=Math.max(0,1-o.l*o.l),r0=o.r*e*.35,r1=o.r*(.35+.75*e);ctx.globalAlpha=o.l*(add?.75:.6);ctx.fillStyle=o.c;ctx.beginPath();for(let i=0;i<o.n;i++){const a=o.a+i/o.n*6.2832,q=r1*(i%2?.62:1),w=.05*o.l+.012;ctx.moveTo(o.x+Math.cos(a)*r0,o.y+Math.sin(a)*r0);ctx.lineTo(o.x+Math.cos(a-w)*q,o.y+Math.sin(a-w)*q);ctx.lineTo(o.x+Math.cos(a+w)*q,o.y+Math.sin(a+w)*q)}ctx.fill()}
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
 }
 function fxOver(){
  const add=glowing(),ik=floodK>.5?'#ffffff':WD.ink;ctx.lineCap='round';
- for(const o of RG){if(o.l<=0)continue;const r=o.r*(1-o.l*o.l*o.l)+2;ctx.globalAlpha=Math.min(1,o.l*1.3);if(o.f){ctx.fillStyle=mix(o.c||ik,.3*o.l);dot(ctx,o.x,o.y,r);ctx.fill()}ctx.lineWidth=.6+o.w*o.l;ctx.strokeStyle=o.c||ik;dot(ctx,o.x,o.y,r);ctx.stroke()}
+ for(const o of RG){if(o.l<=0)continue;const r=o.r*Math.max(0,1-o.l*o.l*o.l)+2;ctx.globalAlpha=Math.min(1,o.l*1.3);if(o.f){ctx.fillStyle=mix(o.c||ik,.3*o.l);dot(ctx,o.x,o.y,r);ctx.fill()}ctx.lineWidth=.6+o.w*o.l;ctx.strokeStyle=o.c||ik;dot(ctx,o.x,o.y,r);ctx.stroke()}
  if(add)ctx.globalCompositeOperation='lighter';
  for(const p of PS){if(p.l<=0||p.k===3)continue;const l=Math.min(1,p.l*1.7);ctx.globalAlpha=l;
   if(p.k===0){ctx.strokeStyle=p.c;ctx.lineWidth=p.s*(.35+.65*p.l);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*2.4,p.y-p.vy*2.4);ctx.stroke()}

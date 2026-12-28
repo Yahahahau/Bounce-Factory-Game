@@ -36,7 +36,7 @@ const AU=(()=>{
   try{
    if(!ac||!save.set.s||!buf[k])return;
    const t=performance.now();if(gap&&t-(last[k]||0)<gap)return;last[k]=t;
-   const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[k];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(sfxG);s.start();
+   const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[k];s.playbackRate.value=rate*(.6+.4*tScale);g.gain.value=vol;s.connect(g);g.connect(sfxG);s.start();
   }catch(e){}
  }
  function deny(){

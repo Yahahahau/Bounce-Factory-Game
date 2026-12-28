@@ -112,7 +112,7 @@ function drawBg(){
 /* a wall answers a hit with a short dark press that fades */
 const WB=Array.from({length:8},()=>({s:0,p:0,a:0}));
 function wallHit(s,p,a){let o=WB[0];for(const q of WB)if(q.a<o.a)o=q;o.s=s;o.p=p;o.a=a/7}
-function wallStep(){for(const o of WB)if(o.a>0)o.a=o.a<.03?0:o.a*.9}
+function wallStep(k){for(const o of WB)if(o.a>0)o.a=o.a<.03?0:o.a*Math.pow(.9,k)}
 function drawWalls(g){
  for(const o of WB){if(!o.a)continue;const l=22+26*(1-o.a),v=o.s!==1,x=o.s===0?0:o.s===2?W:o.p,y=v?o.p:0,q=v?g.createLinearGradient(0,y-l,0,y+l):g.createLinearGradient(x-l,0,x+l,0);
   q.addColorStop(0,mix(WD.main,0));q.addColorStop(.5,mix(WD.main,Math.min(1,o.a*1.2)));q.addColorStop(1,mix(WD.main,0));g.fillStyle=q;if(v)g.fillRect(x-3,y-l,6,l*2);else g.fillRect(x-l,y-3,l*2,6)}
@@ -122,5 +122,3 @@ function drawPlates(g,t){
  if(t<=.002)return;const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,h=ch*.5*e+.5;
  g.save();g.shadowColor='rgba(0,0,0,'+(WD.dark?.55:.2)*Math.min(1,(1-e)*4)+')';g.shadowBlur=24*dpr;g.fillStyle=WD.frame;g.fillRect(-20,-20,cw+40,h+20);g.fillRect(-20,ch-h,cw+40,h+20);g.restore();
 }
-/* text with a halo of the surface behind it, so it reads over anything */
-function softText(g,t,x,y,size,w=700){g.font=w+' '+size+'px '+FONT;g.lineJoin='round';g.strokeStyle=WD.dark?drop(WD.field,.2):'#ffffff';g.lineWidth=size*.28;g.strokeText(t,x,y);g.fillStyle=WD.ink;g.fillText(t,x,y)}
