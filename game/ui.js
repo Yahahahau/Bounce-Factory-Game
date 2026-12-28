@@ -78,6 +78,7 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- Goals and skins sheet ---------- */
+function claimGoal(i){const g=save.goals[i];AU.play('buy',.9,1.2);buzz(20);save.tier[g.id]=(save.tier[g.id]||0)+1;save.coins+=g.r;dirty=true;save.goals.splice(i,1);save.goals.splice(i,0,newGoal());persist();badge();return g.r}
 let sheetTab=null,sheetPaused=false;
 function openSheet(tab){
  if(!started)return;AU.play('click',.8);if(!paused){setPause(true);sheetPaused=true}sheetTab=tab;document.body.classList.add('sheeting');$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');fillSheet();
@@ -93,7 +94,7 @@ function fillSheet(){
   const t=el('div','gt');t.append(el('b','',gt('g_'+g.id,{n:fmt(g.n)})),el('span','',done?'':fmt(g.p)+' / '+fmt(g.n)));
   const bar=el('div','gb'),f=el('i');f.style.width=Math.max(5,g.p/g.n*100)+'%';bar.append(f);
   bar.classList.add('gx-neu');const l=el('div','gl');l.append(t,bar);const b=el('button','pay gx-send','');const px=el('span','tx');px.append(el('span','',done?gt('claim',{n:fmt(g.r)}):gt('reward',{n:fmt(g.r)})));b.append(px);b.disabled=!done;
-  b.onclick=()=>{AU.play('buy',.9,1.2);buzz(20);save.tier[g.id]=(save.tier[g.id]||0)+1;save.coins+=g.r;dirty=true;save.goals.splice(i,1);save.goals.splice(i,0,newGoal());persist();badge();fillSheet()};c.append(l,b);body.append(c)});
+  b.onclick=()=>{claimGoal(i);fillSheet()};c.append(l,b);body.append(c)});
  else SKINS.forEach(s=>{
   const own=save.own.includes(s.id),on=save.skin===s.id,b=el('button','skin'+(on?' on':'')),cvs=el('canvas'),d=Math.min(devicePixelRatio||1,3);cvs.width=cvs.height=64*d;
   const g=cvs.getContext('2d');g.scale(d,d);g.translate(32,33);s.d(g,21,{x:.7,y:-.5},1200);
@@ -128,6 +129,6 @@ function uiFrame(dt,now){
 }
 
 /* ---------- Start ---------- */
-theme();spawnWave();new ResizeObserver(resize).observe(cv);resize();gameTexts();badge();BobChat.headIcon($('#bobIcon'));requestAnimationFrame(frame);
+theme();spawnWave();new ResizeObserver(resize).observe(cv);resize();BobChat.setTexts();badge();BobChat.headIcon($('#bobIcon'));requestAnimationFrame(frame);
 /* canvas text needs the font before the first big letters are drawn */
 if(document.fonts)Promise.all(['500 20px "Anuphan"','700 14px "Anuphan"'].map(f=>document.fonts.load(f,'Aก'))).catch(()=>{});

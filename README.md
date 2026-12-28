@@ -5,7 +5,7 @@
 เป็นเว็บ static ล้วน ไม่มีขั้นตอน build
 
 **เล่น:** https://yahahahau.github.io/Bounce-Factory-Game/
-เวอร์ชันก่อนหน้า: branch `porcelain` (ขาวดำ), `alive` (การ์ตูนสีสด) และ `classic` (ดั้งเดิม)
+เวอร์ชันก่อนหน้า: branch `ceramic` (ก่อนฟิสิกส์ใหม่), `porcelain` (ขาวดำ), `alive` (การ์ตูนสีสด) และ `classic` (ดั้งเดิม)
 
 ## โครงสร้าง
 
@@ -18,15 +18,17 @@ assets/fonts/              ฟอนต์ Anuphan (ไทย + อังกฤ�
 assets/local-preview.js    ใช้เฉพาะตอนดับเบิลคลิกเปิด index.html (file://) บนเว็บจริงไม่ถูกโหลด
 audio/                     เพลงและเสียงเอฟเฟกต์
 sprites/                   sprite sheet (PNG) + ตำแหน่งเฟรม (XML)
-game/lib/matter.min.js     ฟิสิกส์ Matter.js 0.19.0
 game/assets.js             path ของไฟล์ทั้งหมดรวมไว้ที่นี่
 game/core.js               ระบบเซฟ (localStorage) และข้อความในเกม EN/TH
 game/audio.js              ระบบเสียง
 game/impact.js             เอฟเฟกต์ตอนชน
 game/coin-icon.js          ไอคอนเหรียญหมุนบน HUD
-game/bobai-chat.js         ผู้ช่วย BOBAI และข้อความแชท EN/TH
+game/bobai-chat.js         หน้าแชท BOBAI ประวัติแชท และความรู้เรื่องเกม EN/TH
+game/bob-brain.js          สมองออฟไลน์ของ BOBAI: เข้าใจคำพิมพ์ผิด สั่งงานในเกม โค้ช มินิเกม
 game/art.js                งานวาด: วัสดุ บล็อก ลูกบอล บอส สนาม
-game/game.js               กติกา ฟิสิกส์ Wave บอส Fever การควบคุม และลูปหลัก
+game/physics.js            ฟิสิกส์ลูกบอล: หาจุดชนแบบต่อเนื่อง สะท้อนแบบกระจก สปิน แรงดึง
+game/fx.js                 พาร์ติเคิล สายฟ้า คลื่นกระแทก และหางลูกบอลของแต่ละสกิน
+game/game.js               กติกา Wave บอส Fever การควบคุม และลูปหลัก
 game/ui.js                 ปุ่มอัปเกรด ปุ่มยิง ภารกิจ สกิน เมนูหยุด
 tools/build-local-preview.py   สร้าง assets/local-preview.js ใหม่หลังแก้ไฟล์เสียงหรือ XML
 ```
@@ -40,7 +42,9 @@ tools/build-local-preview.py   สร้าง assets/local-preview.js ใหม
 
 ## BOBAI
 
-บนเว็บนี้ BOBAI ทำงานโหมดออฟไลน์ ตอบเรื่องเกมจากค่าจริงในโค้ด ส่วนการคุยอิสระใช้ได้เฉพาะเวอร์ชันที่เปิดใน claude.ai
+บนเว็บนี้ BOBAI ทำงานในเบราว์เซอร์ทั้งหมด ไม่ได้ต่อกับโมเดล AI จึงคุยได้เรื่องเกม สั่งงานในเกม คิดเลข บอกเวลา และเล่นมินิเกม
+ถ้าไม่รู้จะบอกว่าไม่รู้ การคุยอิสระทุกเรื่องใช้ได้เฉพาะเวอร์ชันที่เปิดใน claude.ai
+ประวัติแชทและชื่อผู้เล่นเก็บไว้ในเครื่องเท่านั้น ลบได้จากปุ่มตั้งค่าในแชท
 
 ## เครดิต
 

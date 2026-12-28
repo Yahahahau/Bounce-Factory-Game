@@ -5,7 +5,7 @@ const IMPACT_SPRITE_ROTATION_OFFSET=Math.PI/2; /* artwork points UP (-y); rotati
 const IMPACT_POSITION_OFFSET=2;            /* world px pushed out along the normal, keeps the sprite off the surface */
 const IMPACT_SCALE=0.024;                  /* world px per artwork px (fixed: not tied to wave / block / area size) */
 const IMPACT_ANCHOR={x:.5,y:.77};          /* contact point inside the artwork's virtual frame (fraction of frameWidth/Height) */
-const MAX_ACTIVE_IMPACTS=24, IMPACT_COOLDOWN_MS=60;
+const MAX_ACTIVE_IMPACTS=24;
 let simT=0;const springing=[];   /* blocks currently simulating an impact spring */
 const ImpactManager=(()=>{
  const pool=Array.from({length:MAX_ACTIVE_IMPACTS},()=>({on:false,x:0,y:0,rot:0,age:0}));
@@ -24,19 +24,6 @@ const ImpactManager=(()=>{
    const P=ASSET_PATHS.sprites.impact;
    Assets.sheet(P).then(([xml,im])=>{if(parseAtlas(xml,im)){img=im;ready=true}}).catch(()=>{});
   }catch(e){}
- }
- /* surface normal always points from the obstacle towards the ball */
- function fromPair(pair,other,ball){
-  if(!ready)return;
-  const t=simT;if(other._imT!==undefined&&t-other._imT<IMPACT_COOLDOWN_MS)return;other._imT=t;   /* per-collider cooldown (de-dupes one contact) */
-  const c=pair.collision;if(!c||!c.normal)return;
-  let nx=c.normal.x,ny=c.normal.y;const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
-  if(nx*(ball.position.x-other.position.x)+ny*(ball.position.y-other.position.y)<0){nx=-nx;ny=-ny}
-  /* contact point: engine support point if sane, otherwise ball centre - normal * radius */
-  let px=ball.position.x-nx*R,py=ball.position.y-ny*R;const sp=c.supports;
-  if(sp&&sp.length){let sx=0,sy=0,n=0;for(const v of sp){if(v){sx+=v.x;sy+=v.y;n++}}
-   if(n){sx/=n;sy/=n;if(Math.hypot(sx-px,sy-py)<R*1.5){px=sx;py=sy}}}
-  spawn(px+nx*IMPACT_POSITION_OFFSET,py+ny*IMPACT_POSITION_OFFSET,Math.atan2(ny,nx)+IMPACT_SPRITE_ROTATION_OFFSET);
  }
  function spawn(x,y,rot){
   if(!ready)return;
@@ -59,6 +46,6 @@ const ImpactManager=(()=>{
   }
  }
  function clear(){for(const o of pool)o.on=false}
- return{load,parseAtlas,fromPair,spawn,update,render,clear,getFrame,get ready(){return ready},get frameCount(){return frames.length},active(){return pool.filter(o=>o.on).length}};
+ return{load,parseAtlas,spawn,update,render,clear,getFrame,get ready(){return ready},get frameCount(){return frames.length},active(){return pool.filter(o=>o.on).length}};
 })();
 ImpactManager.load();

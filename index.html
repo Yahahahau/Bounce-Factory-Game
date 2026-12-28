@@ -51,10 +51,13 @@
   <div class="set-sep"></div>
   <div class="set-row"><span data-i18n="talkingSfx">Talking SFX</span><button id="swSfx" class="sw gx-sw" type="button" role="switch" aria-checked="true" aria-label="Talking SFX" data-i18n-aria="talkingSfx"></button></div>
   <div class="set-row"><span data-i18n="reduceMotion">Reduce motion</span><button id="swMot" class="sw gx-sw" type="button" role="switch" aria-checked="false" aria-label="Reduce motion" data-i18n-aria="reduceMotion"></button></div>
+  <div class="set-sep"></div>
+  <button id="chClear" class="lrow" type="button"><span data-i18n="clearChat">Clear chat</span></button>
  </div>
  <div id="chIn">
  <div class="ch-stage" id="chStage">
   <div id="bobWrap"><canvas id="bobCv"></canvas></div>
+  <div id="log" role="log"></div>
   <div id="col"><div id="uMsg"></div><div id="bubble"><i id="tail"></i><div id="bubTxt"><div id="dots" role="status" aria-label="BOBAI is thinking…" data-i18n-aria="thinking"><div class="gx-dots"></div></div><span id="bTs"></span><span id="bTr"></span></div></div></div>
  </div>
  <div class="ch-dock">
@@ -63,14 +66,16 @@
  </div>
  </div>
 </div>
-<script src="game/lib/matter.min.js"></script>
 <script src="game/assets.js"></script>
 <script src="game/core.js"></script>
 <script src="game/audio.js"></script>
 <script src="game/impact.js"></script>
 <script src="game/coin-icon.js"></script>
 <script src="game/bobai-chat.js"></script>
+<script src="game/bob-brain.js"></script>
 <script src="game/art.js"></script>
+<script src="game/physics.js"></script>
+<script src="game/fx.js"></script>
 <script src="game/game.js"></script>
 <script src="game/ui.js"></script>
 </body>
