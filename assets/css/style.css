@@ -103,6 +103,39 @@ body.chatting #ov,body.sheeting #ov{display:none}
 .skin:active{transform:scale(.95)}.skin canvas{width:64px;height:64px}.skin b{font-size:14px;font-weight:600}.skin span{font-size:12px;color:var(--dim)}
 .skin.on{background:var(--field);box-shadow:inset 2px 2px 6px var(--lo),inset -2px -2px 6px var(--hi)}.skin.poor{opacity:.45}
 
+.note{grid-column:1/-1;font-size:13px;color:var(--dim);padding:0 4px 6px}
+.skin em{font-style:normal;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--main) 78%,var(--tx))}
+.own{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 14px 8px 8px;border-radius:22px;background:var(--field);transition:transform .2s var(--out)}
+.own:active{transform:scale(.98)}.own canvas{width:60px;height:60px;flex:none}.own.on{box-shadow:0 0 0 2px var(--main)}
+.ot{flex:1;min-width:0;display:flex;flex-direction:column}.ot b{font-size:17px;font-weight:600}.ot span{font-size:13px;color:var(--dim)}
+.oe{flex:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:14px;background:var(--main);color:#fff}
+
+/* ---------- ball designer ---------- */
+#sheet.making section{max-height:94%}
+#shBody.maker{display:flex;flex-direction:column;gap:12px}
+.mk-prev{width:100%;height:112px;flex:none;border-radius:20px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 10%,transparent)}
+.mk-pat{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.mk-pat button{display:grid;place-items:center;border-radius:16px;padding:3px 0}.mk-pat canvas{width:44px;height:44px;transition:transform .3s var(--out)}
+.mk-pat [aria-pressed=true]{background:var(--field);box-shadow:inset 0 0 0 2px var(--main)}.mk-pat button:active canvas{transform:scale(.86)}
+.mk-tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep);border-radius:16px;padding:4px;gap:4px}
+.mk-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:12px;font-weight:600;font-size:14px;transition:background .2s}
+.mk-tabs i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px color-mix(in srgb,var(--tx) 25%,transparent)}.mk-tabs [aria-selected=true]{background:var(--frame);box-shadow:0 2px 6px var(--lo)}
+.mk-sv,.mk-hue{position:relative;flex:none;touch-action:none;cursor:crosshair;outline-offset:4px}
+.mk-sv{height:158px;border-radius:20px;background:linear-gradient(transparent,#000),linear-gradient(90deg,#fff,var(--h,#f00))}
+.mk-hue{height:26px;margin:2px 0;border-radius:13px;background:linear-gradient(90deg,#f00,#ff0 16.66%,#0f0 33.33%,#0ff 50%,#00f 66.66%,#f0f 83.33%,#f00)}
+.mk-sv:focus-visible,.mk-hue:focus-visible{outline:2px solid var(--tx)}
+/* the handle is a little ball in the chosen colour; while dragging, a bigger one floats above the finger */
+.mk-knob{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.12);pointer-events:none}
+.mk-hue .mk-knob{top:50%;width:34px;height:34px;margin:-17px 0 0 -17px}
+.mk-knob::after{content:"";position:absolute;left:50%;bottom:calc(100% + 16px);width:52px;height:52px;margin-left:-26px;border-radius:50% 50% 50% 4px;background:var(--c);border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;transform:translateY(34px) rotate(-45deg) scale(.3);transition:transform .25s var(--out),opacity .12s}
+.drag>.mk-knob::after{opacity:1;transform:rotate(-45deg) scale(1)}.drag{z-index:3}
+.mk-sw{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}.mk-sw button{aspect-ratio:1;min-height:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 22%,transparent);position:relative}
+.mk-sw button::before{content:"";position:absolute;inset:-9px -3px}.mk-sw .on{box-shadow:0 0 0 2px var(--frame),0 0 0 4px var(--tx)}
+.mk-row{display:grid;grid-template-columns:112px auto 1fr;gap:10px;align-items:center}
+.mk-hex{width:100%;height:46px;border:0;outline-offset:2px;padding:0 14px;border-radius:16px;font:600 16px/1 Anuphan,system-ui,sans-serif;color:var(--tx);background:var(--field);user-select:text;-webkit-user-select:text}.mk-hex.bad{box-shadow:inset 0 0 0 2px var(--hot)}
+.mk-rnd{height:46px;padding:0 14px;font-weight:600}.mk-rnd:active{opacity:.6}
+.coins{flex-wrap:wrap;row-gap:0}#rate{flex-basis:100%;margin:-3px 0 0 32px;font-size:12px;line-height:1.1;font-weight:600;color:var(--dim);transform-origin:0 50%}
+
 @media (max-width:370px){.row{grid-template-columns:1fr 1fr 132px 1fr 1fr}#go{font-size:17px}}
+@media (max-height:720px){#shBody.maker{gap:9px}.mk-prev{height:74px}.mk-sv{height:112px}#sheet.making header{padding-bottom:6px}#sheet.making section{padding-top:10px}}
 @media (max-height:660px){#go{height:48px}.tool .gx-knob{width:40px;height:40px}.up .gx-key{height:44px;margin-bottom:4px}.up svg{top:5px}.ups{margin-top:8px}#hint{bottom:92px}#card .pl{font-size:9px;margin-bottom:16px}body:not(.awake) #card .pl{font-size:12px}}
 @media (prefers-reduced-motion:reduce){#auto.on svg,body:not(.awake) #card .small{animation:none}}

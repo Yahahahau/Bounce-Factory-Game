@@ -4,8 +4,11 @@ const GOALS={break:t=>25+t*25,combo:t=>Math.min(40,5+t*3),poke:t=>8+t*6,wave:t=>
 const G_PAY={break:15,combo:15,poke:10,wave:20,boss:45,fever:18,coin:12};
 function newGoal(){
  const pool=Object.keys(GOALS).filter(k=>!save.goals.some(g=>g.id===k)),id=pool[Math.floor(Math.random()*pool.length)],t=save.tier[id]||0;
- return{id,n:GOALS[id](t),p:0,r:Math.round(G_PAY[id]*baseHp(wave)*cval()*(1+t*.25))};
+ return{id,n:GOALS[id](t),p:0,r:0};
 }
+/* a goal always pays at today's rate, never less than an older save promised */
+const goalPay=g=>Math.max(g.r||0,Math.round(G_PAY[g.id]*baseHp(wave)*earn()*(1+(save.tier[g.id]||0)*.25)));
+const x1=n=>String(+n.toFixed(n<10?2:1)),pct=n=>String(Math.round(n*100));
 save.goals=save.goals.filter(g=>g&&GOALS[g.id]);while(save.goals.length<3)save.goals.push(newGoal());
 const goalReady=()=>save.goals.filter(g=>g.p>=g.n).length;
 function goal(id,n){
@@ -78,27 +81,35 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- Goals and skins sheet ---------- */
-function claimGoal(i){const g=save.goals[i];AU.play('buy',.9,1.2);buzz(20);save.tier[g.id]=(save.tier[g.id]||0)+1;save.coins+=g.r;dirty=true;save.goals.splice(i,1);save.goals.splice(i,0,newGoal());persist();badge();return g.r}
+function claimGoal(i){const g=save.goals[i],r=goalPay(g);AU.play('buy',.9,1.2);buzz(20);save.tier[g.id]=(save.tier[g.id]||0)+1;save.coins+=r;dirty=true;save.goals.splice(i,1);save.goals.splice(i,0,newGoal());persist();badge();return r}
 let sheetTab=null,sheetPaused=false;
 function openSheet(tab){
  if(!started)return;AU.play('click',.8);if(!paused){setPause(true);sheetPaused=true}sheetTab=tab;document.body.classList.add('sheeting');$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');fillSheet();
 }
 function closeSheet(){
- if(!sheetTab)return;AU.play('click',.8);sheetTab=null;$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');document.body.classList.remove('sheeting');if(sheetPaused){sheetPaused=false;setPause(false)}
+ if(!sheetTab)return;AU.play('click',.8);sheetTab=null;if(Maker.open)Maker.show(false);$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');document.body.classList.remove('sheeting');if(sheetPaused){sheetPaused=false;setPause(false)}
 }
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+/* the player's own ball sits on top, full width: tap to wear and edit it */
+function makeRow(){
+ const on=save.skin==='custom',b=el('button','own'+(on?' on':'')),c=el('canvas'),d=Math.min(devicePixelRatio||1,3);b.type='button';c.width=c.height=60*d;const g=c.getContext('2d');g.scale(d,d);g.translate(30,30);g.fillStyle='#fff';dot(g,0,0,24.5);g.fill();drawCustom(g,21,{x:.7,y:-.5});
+ const t=el('span','ot');t.append(el('b','',gt('make')),el('span','',gt('makeSub',{n:pct(bonusOf('custom'))})));const e=el('span','oe',gt('edit'));b.append(c,t,e);b.onclick=()=>{AU.play('click',.8);Maker.show(true)};return b;
+}
 function fillSheet(){
- const body=$('#shBody');body.textContent='';body.className=sheetTab;$('#shTitle').textContent=gt(sheetTab);
+ const body=$('#shBody');body.textContent='';body.className=sheetTab;$('#shTitle').textContent=gt(Maker.open?'make':sheetTab);
+ if(Maker.open){Maker.fill(body);return}
+ body.append(el('p','note',sheetTab==='goals'?gt('payNote',{n:x1(rate())}):gt('skinNote')));
+ if(sheetTab==='skins')body.append(makeRow());
  if(sheetTab==='goals')save.goals.forEach((g,i)=>{
   const c=el('div','goal'),done=g.p>=g.n;c.classList.toggle('done',done);
   const t=el('div','gt');t.append(el('b','',gt('g_'+g.id,{n:fmt(g.n)})),el('span','',done?'':fmt(g.p)+' / '+fmt(g.n)));
   const bar=el('div','gb'),f=el('i');f.style.width=Math.max(5,g.p/g.n*100)+'%';bar.append(f);
-  bar.classList.add('gx-neu');const l=el('div','gl');l.append(t,bar);const b=el('button','pay gx-send','');const px=el('span','tx');px.append(el('span','',done?gt('claim',{n:fmt(g.r)}):gt('reward',{n:fmt(g.r)})));b.append(px);b.disabled=!done;
+  bar.classList.add('gx-neu');const l=el('div','gl');l.append(t,bar);const b=el('button','pay gx-send','');const px=el('span','tx');px.append(el('span','',gt(done?'claim':'reward',{n:fmt(goalPay(g))})));b.append(px);b.disabled=!done;
   b.onclick=()=>{claimGoal(i);fillSheet()};c.append(l,b);body.append(c)});
- else SKINS.forEach(s=>{
+ else SKINS.filter(s=>s.id!=='custom').forEach(s=>{
   const own=save.own.includes(s.id),on=save.skin===s.id,b=el('button','skin'+(on?' on':'')),cvs=el('canvas'),d=Math.min(devicePixelRatio||1,3);cvs.width=cvs.height=64*d;
   const g=cvs.getContext('2d');g.scale(d,d);g.translate(32,33);s.d(g,21,{x:.7,y:-.5},1200);
-  b.append(cvs,el('b','',gt('sk_'+s.id)),el('span','',on?gt('wearing'):own?gt('wear'):gt('buy',{n:fmt(s.cost)})));if(!own&&save.coins<s.cost)b.classList.add('poor');
+  b.append(cvs,el('b','',gt('sk_'+s.id)),el('span','',on?gt('wearing'):own?gt('wear'):gt('buy',{n:fmt(s.cost)})),el('em','',s.bonus?'+'+pct(bonusOf(s.id))+'%':'—'));b.lastChild.setAttribute('aria-label',s.bonus?gt('bonus',{n:pct(bonusOf(s.id))}):gt('noBonus'));if(!own&&save.coins<s.cost)b.classList.add('poor');
   b.onclick=()=>{if(!own){if(save.coins<s.cost){AU.deny();return}save.coins-=s.cost;save.own.push(s.id);dirty=true;AU.play('buy',.9)}else AU.play('click',.8);save.skin=s.id;persist();fillSheet()};body.append(b)});
 }
 $('#goalBtn').onclick=()=>openSheet('goals');$('#skinBtn').onclick=()=>openSheet('skins');$('#shClose').onclick=closeSheet;$('#shBack').addEventListener('pointerdown',closeSheet);
@@ -117,15 +128,15 @@ function gameTexts(){                                         /* called whenever
 }
 
 /* ---------- HUD ---------- */
-let uiT=0,uiTxt='',uiWave=0,coinsShown=save.coins,hintT=0;const coinsEl=$('#coins'),waveEl=$('#wave'),coinsBox=$('.coins'),track=$('#track');
+let uiT=0,uiTxt='',uiWave=0,coinsShown=save.coins,hintT=0;const coinsEl=$('#coins'),waveEl=$('#wave'),coinsBox=$('.coins'),rateEl=$('#rate'),track=$('#track');
 let landT=0;function coinLand(){const n=performance.now();if(n-landT<70||calm())return;landT=n;coinsBox.animate([{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
 function uiFrame(dt,now){
  if(coinsShown!==save.coins){const d=save.coins-coinsShown;coinsShown=Math.abs(d)<.5?save.coins:coinsShown+d*(1-Math.exp(-Math.min(dt,100)/110))}
  const t=fmt(coinsShown);if(t!==uiTxt){uiTxt=t;coinsEl.textContent=t}
  CoinIcon.tick(now);
  if((hintT+=dt)>400){hintT=0;hint()}
- if(!dirty||now-uiT<90)return;uiT=now;dirty=false;drawKeys();
- if(uiWave!==hudWave){uiWave=hudWave;waveEl.textContent=gt('wave',{n:hudWave});const s=(hudWave-1)%5;[...track.children].forEach((e,i)=>{e.classList.toggle('done',i<s);e.classList.toggle('now',i===s)})}
+ if(!dirty||now-uiT<90)return;uiT=now;dirty=false;drawKeys();const rt=gt('rate',{n:x1(rate())});if(rateEl.textContent!==rt)rateEl.textContent=rt;
+ if(uiWave!==hudWave){uiWave=hudWave;if(!calm()&&rateEl.textContent)rateEl.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.34,1.56,.64,1)'});waveEl.textContent=gt('wave',{n:hudWave});const s=(hudWave-1)%5;[...track.children].forEach((e,i)=>{e.classList.toggle('done',i<s);e.classList.toggle('now',i===s)})}
 }
 
 /* ---------- Start ---------- */

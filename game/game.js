@@ -133,16 +133,20 @@ function hit(b,n,bl,px,py,k){
  if(feverT<=0){fever=Math.min(1,fever+.012);if(fever>=1)startFever()}
  hurt(b,d,px,py,k>.7);
 }
+/* ---------- Pay: every coin the game hands out goes through earn(), which grows with the wave and the skin you wear ---------- */
+const waveK=w=>1+.12*((w||wave)-1);                            /* wave 1 x1, wave 11 x2.2, wave 26 x4 */
+const bonusOf=(id,w)=>{const b=id==='custom'?Math.max(...SKINS.filter(s=>save.own.includes(s.id)).map(s=>s.bonus)):(SKINS.find(s=>s.id===id)||SKINS[0]).bonus;return b*Math.min(3,1+.1*((w||wave)-1))};   /* your own design uses the best bonus you own; up to x3 at wave 21 */
+const rate=()=>waveK()*(1+bonusOf(save.skin)),earn=()=>cval()*rate();
 const mult=()=>(1+combo*.05)*(feverT>0?2:1);
 /* one place where damage happens: balls, bombs and the boss's fall all end up here */
 function hurt(b,d,x,y,hard){
  const f=b.bf;if(f.dead||f.t=='u')return;const bx=b.position.x,by=b.position.y,boss_=f.t==='B';
- f.hp-=d;f.fl=1;gain(Math.max(1,Math.floor(cval()*mult()*(f.t=='c'?3:1))));if(hard)shk=Math.max(shk,.22);
+ f.hp-=d;f.fl=1;gain(Math.max(1,Math.floor(earn()*mult()*(f.t=='c'?3:1))));if(hard)shk=Math.max(shk,.22);
  if(f.hp>0)return;
  f.dead=true;dead.push(b);save.st.broken++;goal('break',1);addCombo();
  if(feverT<=0){fever=Math.min(1,fever+.03);if(fever>=1)startFever()}
  if(++pokeN>=POKE_EVERY){pokeN=0;if(pokes<POKES)pokes++}
- const k=Math.round(f.max*cval()*mult()*(boss_?.7:f.t=='c'?4:1.5));gain(k);pop(bx,by,'+'+fmt(k),boss_?34:13+Math.min(7,combo*.35));
+ const k=Math.round(f.max*earn()*mult()*(boss_?.7:f.t=='c'?4:1.5));gain(k);pop(bx,by,'+'+fmt(k),boss_?34:13+Math.min(7,combo*.35));
  AU.play('brk',f.t=='h'||boss_?1:.8,Math.min(1.7,.88+combo*.035)*(boss_?.5:1),45);
  coinsFly(bx,by,boss_?26:f.t=='c'?6:2);if(boss_){shatter(b);bossFx(bx,by)}else breakFx(b,MATS[f.t].c);shk=Math.max(shk,boss_?2.4:(f.t=='h'?.7:.4)+Math.min(.5,combo*.02));stop_(boss_?160:f.t=='h'?42:22);
  if(f.t=='x')booms.push({x:bx,y:by,t:4});
@@ -314,7 +318,7 @@ function render(now,alpha){
   const v=b.velocity,B=b.bx,sp=Math.hypot(v.x,v.y),st=1+Math.min(1,sp/(spd()*1.4))*.16,a=Math.atan2(v.y,v.x);ballAt(b,alpha,bp);
   ctx.save();ctx.translate(bp.x,bp.y);
   if(B.sq>.06){ctx.rotate(B.sa);ctx.scale(1-.34*B.sq,1+.24*B.sq);ctx.rotate(-B.sa)}else{ctx.rotate(a);ctx.scale(st,1/st);ctx.rotate(-a)}B.sq*=.8;   /* flattens against what it hits, stretches in flight */
-  if(['melon','rice','moon','disco'].includes(save.skin))ctx.rotate(B.roll);drawBall(ctx,R,{x:v.x/sp||0,y:v.y/sp||0},now);ctx.restore();
+  if((save.skin==='custom'?ROLLS.includes(save.custom.p):['melon','rice','moon','disco'].includes(save.skin)))ctx.rotate(B.roll);drawBall(ctx,R,{x:v.x/sp||0,y:v.y/sp||0},now);ctx.restore();
  }
  fxOver();
  for(const o of TX){if(o.l<=0)continue;const e=1-o.l,k=e<.12?.6+.4*e/.12:1;ctx.globalAlpha=Math.min(1,o.l*2.4);let q=o.z*k;ctx.font='700 '+q+'px '+FONT;const w=ctx.measureText(o.t).width;if(w>W-30)q*=(W-30)/w;softText(ctx,o.t,o.x,o.y-(1-(1-e)*(1-e))*22,q)}ctx.globalAlpha=1;

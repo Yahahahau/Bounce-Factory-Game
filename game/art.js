@@ -60,16 +60,26 @@ function orb(g,r,c,edge){const q=g.createRadialGradient(-r*.3,-r*.4,r*.1,0,0,r);
 const shine=(g,r)=>{g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.ellipse(-r*.36,-r*.42,r*.24,r*.15,-.7,0,6.2832);g.fill()};
 const pearl=(g,r)=>orb(g,r,'#f7f8ff','#a9b3d6');
 const SKINS=[
- {id:'gold',cost:0,tr:HOT,d(g,r){orb(g,r,HOT);shine(g,r)}},
- {id:'egg',cost:400,tr:'#9db2ff',d(g,r){pearl(g,r);shine(g,r)}},
- {id:'eye',cost:1000,tr:'#12b8a6',d(g,r,l){pearl(g,r);g.fillStyle='#12b8a6';dot(g,l.x*r*.3,l.y*r*.3,r*.52);g.fill();g.fillStyle='#0d2b45';dot(g,l.x*r*.36,l.y*r*.36,r*.28);g.fill();g.fillStyle='#fff';dot(g,l.x*r*.36-r*.16,l.y*r*.36-r*.18,r*.13);g.fill()}},
- {id:'rice',cost:2500,tr:'#2f74ff',d(g,r){pearl(g,r);inBall(g,r,()=>{g.fillStyle='#2f74ff';g.fillRect(-r,0,r*2,r)});g.strokeStyle='#1b3f9c';g.lineWidth=r*.13;dot(g,0,0,r*.935);g.stroke()}},
- {id:'donut',cost:6000,tr:'#ff8a1f',d(g,r){orb(g,r,'#ff8a1f');g.strokeStyle='#fff';g.lineWidth=r*.24;dot(g,0,0,r*.48);g.stroke()}},
- {id:'melon',cost:15000,tr:'#1fb765',d(g,r){orb(g,r,'#baf0a8','#0f7a40');inBall(g,r*.88,()=>{g.fillStyle='#1fb765';for(let i=-1;i<2;i++)g.fillRect(-r,i*r*.6-r*.15,r*2,r*.3)})}},
- {id:'moon',cost:40000,tr:'#ffd873',d(g,r){orb(g,r,'#ffe08a','#c98d1d');g.fillStyle='#eebb4a';for(const [x,y,s] of [[-.3,.32,.2],[.4,-.28,.23],[.36,.45,.13],[-.45,-.25,.12]]){dot(g,x*r,y*r,s*r);g.fill()}}},
- {id:'disco',cost:100000,tr:'rb',d(g,r,l,t){inBall(g,r,()=>{const s=r*.42;for(let y=-3;y<3;y++)for(let x=-3;x<3;x++){g.fillStyle='hsl('+((t*.06+x*34+y*52)%360+360)%360+',85%,'+(66+6*Math.sin(t/260+x*1.7+y*2.3)).toFixed(0)+'%)';g.fillRect(x*s,y*s,s-r*.05,s-r*.05)}});g.strokeStyle='#4b2f8f';g.lineWidth=r*.13;dot(g,0,0,r*.935);g.stroke()}}];
+ {id:'gold',bonus:0,cost:0,tr:HOT,d(g,r){orb(g,r,HOT);shine(g,r)}},
+ {id:'egg',bonus:0.05,cost:400,tr:'#9db2ff',d(g,r){pearl(g,r);shine(g,r)}},
+ {id:'eye',bonus:0.1,cost:1000,tr:'#12b8a6',d(g,r,l){pearl(g,r);g.fillStyle='#12b8a6';dot(g,l.x*r*.3,l.y*r*.3,r*.52);g.fill();g.fillStyle='#0d2b45';dot(g,l.x*r*.36,l.y*r*.36,r*.28);g.fill();g.fillStyle='#fff';dot(g,l.x*r*.36-r*.16,l.y*r*.36-r*.18,r*.13);g.fill()}},
+ {id:'rice',bonus:0.15,cost:2500,tr:'#2f74ff',d(g,r){pearl(g,r);inBall(g,r,()=>{g.fillStyle='#2f74ff';g.fillRect(-r,0,r*2,r)});g.strokeStyle='#1b3f9c';g.lineWidth=r*.13;dot(g,0,0,r*.935);g.stroke()}},
+ {id:'donut',bonus:0.2,cost:6000,tr:'#ff8a1f',d(g,r){orb(g,r,'#ff8a1f');g.strokeStyle='#fff';g.lineWidth=r*.24;dot(g,0,0,r*.48);g.stroke()}},
+ {id:'melon',bonus:0.3,cost:15000,tr:'#1fb765',d(g,r){orb(g,r,'#baf0a8','#0f7a40');inBall(g,r*.88,()=>{g.fillStyle='#1fb765';for(let i=-1;i<2;i++)g.fillRect(-r,i*r*.6-r*.15,r*2,r*.3)})}},
+ {id:'moon',bonus:0.4,cost:40000,tr:'#ffd873',d(g,r){orb(g,r,'#ffe08a','#c98d1d');g.fillStyle='#eebb4a';for(const [x,y,s] of [[-.3,.32,.2],[.4,-.28,.23],[.36,.45,.13],[-.45,-.25,.12]]){dot(g,x*r,y*r,s*r);g.fill()}}},
+ {id:'disco',bonus:0.5,cost:100000,tr:'rb',d(g,r,l,t){inBall(g,r,()=>{const s=r*.42;for(let y=-3;y<3;y++)for(let x=-3;x<3;x++){g.fillStyle='hsl('+((t*.06+x*34+y*52)%360+360)%360+',85%,'+(66+6*Math.sin(t/260+x*1.7+y*2.3)).toFixed(0)+'%)';g.fillRect(x*s,y*s,s-r*.05,s-r*.05)}});g.strokeStyle='#4b2f8f';g.lineWidth=r*.13;dot(g,0,0,r*.935);g.stroke()}},
+ {id:'custom',bonus:0,cost:0,d(g,r,l){drawCustom(g,r,l)}}];
+/* the player's own ball (game/maker.js): any pattern in any two colours */
+const PATTERNS=['plain','ring','half','stripe','star','lens'],ROLLS=['half','stripe','star'];
+function drawCustom(g,r,l,p){
+ const {a,b}=save.custom;p=p||save.custom.p;orb(g,r,a);g.fillStyle=g.strokeStyle=b;
+ if(p==='ring'){g.lineWidth=r*.24;dot(g,0,0,r*.48);g.stroke()}
+ else if(p==='half'||p==='stripe')inBall(g,r*.88,()=>{if(p==='half')g.fillRect(-r,0,r*2,r);else for(let i=-1;i<2;i++)g.fillRect(-r,i*r*.6-r*.15,r*2,r*.3)});
+ else if(p==='star'){g.beginPath();for(let i=0;i<10;i++){const q=r*(i%2?.29:.66),t=i*.6283-1.5708;g.lineTo(Math.cos(t)*q,Math.sin(t)*q)}g.closePath();g.fill()}
+ else if(p==='lens'){dot(g,l.x*r*.3,l.y*r*.3,r*.5);g.fill();g.fillStyle='#0d1638';dot(g,l.x*r*.36,l.y*r*.36,r*.27);g.fill();g.fillStyle='#fff';dot(g,l.x*r*.36-r*.15,l.y*r*.36-r*.17,r*.12);g.fill();return}
+ shine(g,r);
+}
 const skin=()=>SKINS.find(s=>s.id===save.skin)||SKINS[0];
-const trailCol=()=>{const c=skin().tr;return c==='rb'?'#a86bff':c};
 function drawBall(g,r,l,t){g.fillStyle='#fff';dot(g,0,0,r*1.17);g.fill();skin().d(g,r,l,t)}     /* white rim keeps it readable on every tile */
 
 /* ---------- boss: a slab with one lens. The ring around the lens is its health ---------- */

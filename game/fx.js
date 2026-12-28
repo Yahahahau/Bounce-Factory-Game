@@ -81,8 +81,8 @@ function fxStep(){
 function fxClear(){for(const a of [PS,TX,RG,CF,EF,GL,RY,LT])a.forEach(o=>o.l=0);flashA=0}
 
 /* ---------- drawing ---------- */
-const GS={};function glowSprite(c){                           /* soft light, one small cached picture per colour */
- if(GS[c])return GS[c];const s=document.createElement('canvas');s.width=s.height=96;const g=s.getContext('2d'),q=g.createRadialGradient(48,48,0,48,48,48);q.addColorStop(0,mix(c,1));q.addColorStop(.28,mix(c,.62));q.addColorStop(.6,mix(c,.2));q.addColorStop(1,mix(c,0));g.fillStyle=q;g.fillRect(0,0,96,96);return GS[c]=s;
+let GS={},gsN=0;function glowSprite(c){                           /* soft light, one small cached picture per colour */
+ if(GS[c])return GS[c];if(++gsN>60){GS={};gsN=1}const s=document.createElement('canvas');s.width=s.height=96;const g=s.getContext('2d'),q=g.createRadialGradient(48,48,0,48,48,48);q.addColorStop(0,mix(c,1));q.addColorStop(.28,mix(c,.62));q.addColorStop(.6,mix(c,.2));q.addColorStop(1,mix(c,0));g.fillStyle=q;g.fillRect(0,0,96,96);return GS[c]=s;
 }
 function fxUnder(){                                           /* light and smoke, below the tiles */
  const add=glowing();
@@ -120,10 +120,12 @@ const TRAILS={
  melon:{bands:[[-.66,.34,'#1fb765'],[0,.34,'#a9ec9a'],[.66,.34,'#1fb765']],em:1,ec:['#1fb765','#7bdc7a']},
  moon:{bands:[[0,1,'#f2b632']],core:'#fff3c9',em:4,ec:['#f2b632','#ffd873']},
  disco:{bands:[[-.8,.2,'#ff4d6d'],[-.4,.2,'#ff9f1c'],[0,.2,'#f7d716'],[.4,.2,'#22c55e'],[.8,.2,'#3b82f6']],em:4,ec:['#ff4d6d','#ff9f1c','#22c55e','#3b82f6','#a855f7']}};
+const customTrail=()=>{const {p,b,t}=save.custom,two=p==='half'?[[-.5,.5,t],[.5,.5,b]]:p==='stripe'?[[-.66,.34,b],[0,.34,t],[.66,.34,b]]:null;return{bands:two||[[0,1,t]],core:two?null:lift(t,.72),em:p==='star'?4:p==='ring'?5:2,ec:[t,p==='plain'?lift(t,.3):b]}};
+const trailOf=()=>save.skin==='custom'?customTrail():TRAILS[save.skin]||TRAILS.gold;
 const TPX=new Float32Array(160),TNX=new Float32Array(160),TF=new Float32Array(80);
 const CUTS=[1,.7,.45,.24];                                    /* nested comets: overlap builds a smooth fade without seams */
 function drawTrail(b,hx,hy,time){
- const B=b.bx,q=B.tr,S=TRAILS[save.skin]||TRAILS.gold,hot=floodK>.5,life=(210+Math.min(150,combo*7)+(feverT>0?120:0))*(calm()?.6:1);
+ const B=b.bx,q=B.tr,S=trailOf(),hot=floodK>.5,life=(210+Math.min(150,combo*7)+(feverT>0?120:0))*(calm()?.6:1);
  let n=1;TPX[0]=hx;TPX[1]=hy;TF[0]=0;
  for(let i=q.length-3;i>=0&&n<79;i-=3){const age=time-q[i+2];if(age<0)continue;const x=q[i],y=q[i+1],dx=x-TPX[n*2-2],dy=y-TPX[n*2-1];if(age>=life)break;if(dx*dx+dy*dy<2)continue;TPX[n*2]=x;TPX[n*2+1]=y;TF[n]=age/life;n++}
  if(n<3)return;
@@ -141,6 +143,6 @@ function drawTrail(b,hx,hy,time){
 }
 /* bits shed along the way */
 function trailEmit(b){
- const S=TRAILS[save.skin]||TRAILS.gold,v=b.velocity,every=(balls.length>4?3:2)+(calm()?6:0);if((simN+b.id)%every)return;
+ const S=trailOf(),v=b.velocity,every=(balls.length>4?3:2)+(calm()?6:0);if((simN+b.id)%every)return;
  emit(feverT>0?2:1,p=>{const c=feverT>0?(Math.random()<.5?'#ffe27a':'#ffffff'):S.ec[Math.floor(Math.random()*S.ec.length)];p.k=S.em;p.x=b.position.x+rnd(-R,R)*.7;p.y=b.position.y+rnd(-R,R)*.7;p.vx=-v.x*rnd(.02,.18)+rnd(-.5,.5);p.vy=-v.y*rnd(.02,.18)+rnd(-.5,.5);p.s=S.em===4?rnd(3.5,7):S.em===5?rnd(2,4):S.em===1?rnd(2.4,4.2):rnd(1.2,2.6);p.a=Math.random()*3;p.w=rnd(-.1,.1);p.d=rnd(.03,.055);p.g=S.em===2?-.02:.02;p.c=c});
 }
