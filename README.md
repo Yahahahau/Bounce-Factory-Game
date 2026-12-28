@@ -1,19 +1,20 @@
 # Bounce Factory
 
-เกมอาร์เคดแนวตั้งบนมือถือ ในโรงงานที่ทุกอย่างมีชีวิตและกำลังจ้องลูกบอล
-ยิงลูกบอล แตะเพื่อดึงมันกลางอากาศ ทำลายบล็อก ปลุก Fever ล้มบอสตาเดียว แล้วลุยโลกต่อไป
+เกมอาร์เคดแนวตั้งบนมือถือ โทนพอร์ซเลน ขาว เทา ดำ
+ยิงลูกบอล แตะเพื่อดึงมันกลางอากาศ ทำลายบล็อก เปิด Fever ล้มบอส แล้วลุยโลกต่อไป
 เป็นเว็บ static ล้วน ไม่มีขั้นตอน build
 
 **เล่น:** https://yahahahau.github.io/Bounce-Factory-Game/
-เวอร์ชันก่อนอัปเดตใหญ่อยู่ที่ branch `classic`
+เวอร์ชันก่อนหน้า: branch `alive` (การ์ตูนสีสด) และ `classic` (ดั้งเดิม)
 
 ## โครงสร้าง
 
 ```
 index.html                 หน้าเกม (อยู่ที่ root)
-assets/css/style.css       หน้าตาของเกม (สีเปลี่ยนตามโลกผ่านตัวแปร --frame, --field ฯลฯ)
+assets/css/style.css       หน้าตาของเกม (โทนเปลี่ยนตามโลก, body.dark คือโลกมืด)
+assets/css/galaxy.css      อนิเมชั่น UI ดัดแปลงจาก Uiverse Galaxy (MIT, เครดิตอยู่ในไฟล์)
 assets/css/chat.css        หน้าตาแชท BOBAI
-assets/fonts/              ฟอนต์ Mali (ไทย + อังกฤษ, SIL OFL)
+assets/fonts/              ฟอนต์ Anuphan (ไทย + อังกฤษ, SIL OFL)
 assets/local-preview.js    ใช้เฉพาะตอนดับเบิลคลิกเปิด index.html (file://) บนเว็บจริงไม่ถูกโหลด
 audio/                     เพลงและเสียงเอฟเฟกต์
 sprites/                   sprite sheet (PNG) + ตำแหน่งเฟรม (XML)
@@ -24,9 +25,9 @@ game/audio.js              ระบบเสียง
 game/impact.js             เอฟเฟกต์ตอนชน
 game/coin-icon.js          ไอคอนเหรียญหมุนบน HUD
 game/bobai-chat.js         ผู้ช่วย BOBAI และข้อความแชท EN/TH
-game/art.js                งานวาด: โลก บล็อก ดวงตา บอส สกิน เปลือกตา
+game/art.js                งานวาด: วัสดุ บล็อก ลูกบอล บอส สนาม
 game/game.js               กติกา ฟิสิกส์ Wave บอส Fever การควบคุม และลูปหลัก
-game/ui.js                 โหลอัปเกรด ปุ่มลูกตา ภารกิจ สกิน เมนูหยุด
+game/ui.js                 ปุ่มอัปเกรด ปุ่มยิง ภารกิจ สกิน เมนูหยุด
 tools/build-local-preview.py   สร้าง assets/local-preview.js ใหม่หลังแก้ไฟล์เสียงหรือ XML
 ```
 
@@ -40,3 +41,7 @@ tools/build-local-preview.py   สร้าง assets/local-preview.js ใหม
 ## BOBAI
 
 บนเว็บนี้ BOBAI ทำงานโหมดออฟไลน์ ตอบเรื่องเกมจากค่าจริงในโค้ด ส่วนการคุยอิสระใช้ได้เฉพาะเวอร์ชันที่เปิดใน claude.ai
+
+## เครดิต
+
+อนิเมชั่น UI ดัดแปลงจาก [Uiverse Galaxy](https://github.com/uiverse-io/galaxy) (MIT License) ผลงานของ Na3ar-17, Pradeepsaranbishnoi, Yaya12085, dylanharriscameron, adamgiebl, Juanes200122 และ Nawsome

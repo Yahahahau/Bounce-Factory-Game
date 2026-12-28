@@ -38,9 +38,6 @@ body.chatting #ov{display:none}
 .lrow svg{width:16px;height:16px;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .15s}.lrow.on svg{opacity:1}.lrow.on{color:var(--acc)}
 .lrow.more-h{display:none}.lrow.more-h.show{display:flex}
 .set-sep{height:1px;margin:6px 6px;background:var(--line)}
-.sw{position:relative;width:42px;height:24px;flex:none;border-radius:12px;background:#2a3340;transition:background .18s}
-.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#cfd6df;transition:transform .2s cubic-bezier(.34,1.3,.64,1),background .18s}
-.sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(18px);background:#12161d}
 #chat.reduce #chBg.run .bg-chk{animation:none}#chat.reduce #chBg.open .bg-surf{animation-duration:.01s}#chat.reduce #chBg.open .bg-surf::after{animation-duration:.01s;animation-delay:0s}#chat.reduce #bubble.pop,#chat.reduce #uMsg.pop{animation:none}#chat.reduce #chSet,#chat.reduce #chSet.on{transition-duration:.01s}
 .ch-stage{flex:1;min-height:0;position:relative;overflow:hidden}
 #bobWrap{position:absolute;pointer-events:none;z-index:1}
@@ -64,9 +61,6 @@ body.chatting #ov{display:none}
 #bubTxt::-webkit-scrollbar{display:none}
 #bTr{visibility:hidden}
 #dots{display:none;gap:5px;padding:5px 2px}#dots.on{display:flex}
-#dots i{width:8px;height:8px;border-radius:50%;background:var(--dim);animation:bdot 1s ease-in-out infinite}
-#dots i:nth-child(2){animation-delay:.15s}#dots i:nth-child(3){animation-delay:.3s}
-@keyframes bdot{0%,70%,100%{transform:translateY(0);opacity:.5}35%{transform:translateY(-5px);opacity:1}}
 .ch-dock{position:relative;z-index:3;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(18,22,29,.97);border-top:4px solid;border-image:repeating-linear-gradient(-45deg,var(--acc) 0 8px,#12161d 8px 16px) 4}
 #chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
 #chips::-webkit-scrollbar{display:none}
@@ -79,24 +73,26 @@ body.chatting #ov{display:none}
 #chSend:active{transform:scale(.94)}#chSend svg{stroke:#12161d}#chSend:disabled{opacity:.45}
 @media (prefers-reduced-motion:reduce){#bubble.pop{animation:none}}
 
-/* ---------- ink skin: the chat wears the same line and paper as the game ---------- */
-#chClose svg{stroke:var(--ink)}
-.ib,.bar-title{border:3px solid var(--ink);border-radius:var(--w2);box-shadow:none;corner-shape:round}
-.bar-title{border-radius:var(--w1)}.bar-title svg{stroke:var(--ink)}.bar-title b{letter-spacing:0;font-size:16px}.bar-title .ai{background:var(--acc);letter-spacing:0;font-size:11px}
-#chSetBtn[aria-expanded=true]{border-color:var(--ink);background:var(--acc)}#chSetBtn[aria-expanded=true] svg{stroke:var(--ink)}
-#chSet{border:3px solid var(--ink);border-radius:var(--w2);box-shadow:none;corner-shape:round}
-.set-h{text-transform:none;letter-spacing:0;font-size:13px}.set-sep{background:#e4deef;height:2px}
-.lrow.on{color:var(--ink);background:#fff3c4}.lrow svg{stroke:var(--ink)}
-.set-row:active,.lrow:active{background:#f3eefb}
-.sw{background:#ddd7ea;border:3px solid var(--ink);height:26px;width:46px;border-radius:14px}.sw::after{left:2px;top:2px;width:16px;height:16px;background:var(--ink)}
-.sw[aria-checked=true]{background:#6bdc62}.sw[aria-checked=true]::after{transform:translateX(20px);background:var(--ink)}
-#uMsg{border:3px solid var(--ink);color:var(--ink)}
-#bubble{background:#fff;border:3px solid var(--ink);border-radius:24px 28px 23px 29px/28px 23px 29px 24px;box-shadow:none;corner-shape:round}
-#tail::before{border-right-color:var(--ink)}#tail::after{border-right-color:#fff;right:-3px}
-#dots i{background:var(--ink)}
-.ch-dock{background:var(--frame);border-top:4px solid var(--ink);border-image:none}
-#chips button{border:3px solid var(--ink);border-radius:var(--w1);corner-shape:round;font-size:13px}#chips button:active{border-color:var(--ink);background:var(--acc)}
-#chInput{border:3px solid var(--ink);border-radius:var(--w1);corner-shape:round}#chInput:focus{border-color:var(--ink);background:#fffbe8}
-#chInput::placeholder{color:var(--dim)}
-#chSend{border:3px solid var(--ink);border-radius:var(--w2);corner-shape:round}
-#chBg .bg-surf::after{background:linear-gradient(155deg,#fff 0%,color-mix(in srgb,var(--field) 55%,#fff) 46%,var(--field) 100%)}
+/* ---------- porcelain skin ---------- */
+#chat{color:var(--tx);--ink:var(--st);--panel:var(--s0);--bg:var(--s0);--acc:var(--k1);--line:transparent}
+#chClose svg,.ib svg{stroke:currentColor}
+.ib{border:0;border-radius:50%;corner-shape:round;color:var(--st);background:linear-gradient(var(--s0),var(--s1))}
+#chSetBtn[aria-expanded=true] svg{stroke:currentColor}
+.bar-title{background:none;border:0;box-shadow:none;padding:0 4px;color:var(--tx)}.bar-title svg{stroke:currentColor}.bar-title b{letter-spacing:-.01em;font-size:20px;font-weight:600}.bar-title .ai{background:var(--k1);color:var(--kt);letter-spacing:0;font-size:11px;font-weight:600}
+#chSet{border:0;border-radius:22px;corner-shape:round;padding:12px;background:var(--frame);color:var(--tx);box-shadow:0 24px 50px -8px var(--lo),0 -4px 12px var(--hi),inset 0 1px 0 var(--hi)}
+.set-h{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--dim)}.set-sep{background:color-mix(in srgb,var(--tx) 12%,transparent)}
+.set-row,.lrow{color:var(--tx);font-weight:500}.lrow.on{color:var(--tx);font-weight:600}.lrow svg{stroke:currentColor}.set-row:active,.lrow:active{background:color-mix(in srgb,var(--tx) 7%,transparent)}
+#uMsg{background:linear-gradient(var(--k0),var(--k1));color:var(--kt);border:0;font-weight:500;border-radius:20px 20px 6px 20px;box-shadow:0 8px 18px var(--lo)}
+#bubble{background:linear-gradient(var(--s0),var(--s1));border:0;border-radius:22px;corner-shape:round;box-shadow:0 12px 28px var(--lo),inset 0 1px 0 var(--hi)}
+#tail::before{display:none}#tail::after{border-right-color:color-mix(in srgb,var(--s0) 40%,var(--s1));right:-1px;border-right-width:13px}
+#bubTxt{color:var(--st)}
+#dots.on{display:block}
+.ch-dock{background:var(--frame);border:0;box-shadow:0 -14px 30px var(--lo);color:var(--tx)}
+#chips{padding:4px 2px 12px}
+#chips button{border:0;border-radius:18px;corner-shape:round;font-size:13px;font-weight:500;padding:8px 14px;color:var(--st);background:linear-gradient(var(--s0),var(--s1));box-shadow:0 3px 7px var(--lo),inset 0 1px 0 var(--hi)}
+#chips button:active{transform:scale(.96);box-shadow:inset 0 3px 6px var(--lo)}
+#chInput{border:0;border-radius:22px;corner-shape:round;color:var(--tx);height:46px;padding:0 18px;background:var(--frame)}#chInput::placeholder{color:var(--dim)}
+#chSend{width:46px;height:46px;border-radius:50%;corner-shape:round;color:var(--st);background:linear-gradient(var(--s0),var(--s1))}#chSend svg{stroke:currentColor;width:20px;height:20px}
+#chBg .bg-surf{background:var(--frame)}#chBg .bg-surf::after{background:linear-gradient(155deg,var(--frame),var(--field))}
+#chBg .bg-chk{background-image:conic-gradient(var(--hi) 25%,transparent 0 50%,var(--hi) 0 75%,transparent 0)}
+body:not(.dark) #chBg .bg-chk{opacity:.6}

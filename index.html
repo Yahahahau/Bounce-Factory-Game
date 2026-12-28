@@ -3,63 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<meta name="theme-color" content="#f2508f">
+<meta name="theme-color" content="#e7e9ec">
 <title>Bounce Factory</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='12' fill='%23fff' stroke='%231c1233' stroke-width='3'/%3E%3Ccircle cx='18' cy='15' r='7' fill='%23f2508f' stroke='%231c1233' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='15' r='3' fill='%231c1233'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23eceef1'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%2317181a'/%3E%3Ccircle cx='13' cy='12.6' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
 <link href="assets/css/style.css" rel="stylesheet">
 <link href="assets/css/chat.css" rel="stylesheet">
+<link href="assets/css/galaxy.css" rel="stylesheet">
 </head>
 <body>
 <div id="app">
  <header>
   <div class="coins"><span class="coin" id="coinBox"><canvas id="coinIcon"></canvas></span><span id="coins">0</span></div>
   <div class="wv"><b id="wave">Wave 1</b><span id="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="bs"></i></span></div>
-  <button id="pz" type="button" data-ga="pause" aria-label="Pause"><i></i></button>
+  <button id="pz" class="gx-knob" type="button" data-ga="pause" aria-label="Pause"><i></i></button>
  </header>
- <div class="field"><canvas id="cv"></canvas><div id="hint"></div><div id="toast" role="status"></div></div>
+ <div class="field"><canvas id="cv"></canvas><div id="card" class="on"><div class="pl" aria-hidden="true"></div><div class="big"></div><div class="small"></div></div><div id="hint"></div><div id="toast" role="status"></div></div>
  <footer>
-  <div class="hump" aria-hidden="true"></div>
   <div class="row">
-   <button id="chatBtn" class="tool" type="button" aria-label="Open BOBAI chat"><canvas id="bobIcon"></canvas><span>BOBAI</span></button>
-   <button id="auto" class="tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.4 4.6M4.5 12a7.5 7.5 0 0 1 13.4-4.6"/><path d="M18.5 3.5v4.3h-4.300M5.5 20.5v-4.3h4.3"/></svg><span data-g="auto">Auto</span></button>
-   <button id="go" type="button" data-ga="launch" aria-label="Launch"><span class="ball"><span id="iris"><i></i></span><span class="lid a"></span><span class="lid b"></span></span><span class="lb" data-g="launch">Launch</span></button>
-   <button id="goalBtn" class="tool" type="button"><svg viewBox="0 0 24 24"><path d="M6 21V4c3-2 6 2 12 0v9c-6 2-9-2-12 0"/></svg><span data-g="goals">Goals</span><em id="goalN">0</em></button>
-   <button id="skinBtn" class="tool" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10v.5M15.5 10v.5M8.5 14.500c2 2 5 2 7 0"/></svg><span data-g="skins">Skins</span></button>
+   <button id="chatBtn" class="tool" type="button" aria-label="Open BOBAI chat"><span class="gx-knob" id="bobKnob"><canvas id="bobIcon"></canvas></span><span>BOBAI</span></button>
+   <button id="auto" class="tool" type="button" aria-pressed="false"><span class="gx-knob"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.4 4.6M4.5 12a7.5 7.5 0 0 1 13.4-4.6"/><path d="M18.5 3.5v4.3h-4.3M5.5 20.5v-4.3h4.3"/></svg></span><span data-g="auto">Auto</span></button>
+   <button id="go" class="gx-send" type="button" data-ga="launch" aria-label="Launch"><svg class="icon" viewBox="0 0 24 24"><path d="M14.22 21.63C13.04 21.63 11.37 20.8 10.05 16.83L9.33 14.67L7.17 13.95C3.21 12.63 2.38 10.96 2.38 9.78C2.38 8.61 3.21 6.93 7.17 5.6L15.66 2.77C17.78 2.06 19.55 2.27 20.64 3.35C21.73 4.43 21.94 6.21 21.23 8.33L18.4 16.82C17.07 20.8 15.4 21.63 14.22 21.63ZM7.64 7.03C4.86 7.96 3.87 9.06 3.87 9.78C3.87 10.5 4.86 11.6 7.64 12.52L10.16 13.36C10.38 13.43 10.56 13.61 10.63 13.83L11.47 16.35C12.39 19.13 13.5 20.12 14.22 20.12C14.94 20.12 16.04 19.13 16.97 16.35L19.8 7.86C20.31 6.32 20.22 5.06 19.57 4.41C18.92 3.76 17.66 3.68 16.13 4.19L7.64 7.03Z"/><path d="M10.11 14.4C9.92 14.4 9.73 14.33 9.58 14.18C9.29 13.89 9.29 13.41 9.58 13.12L13.16 9.53C13.45 9.24 13.93 9.24 14.22 9.53C14.51 9.82 14.51 10.3 14.22 10.59L10.64 14.18C10.5 14.33 10.3 14.4 10.11 14.4Z"/></svg><span class="tx" data-gl="launch"></span></button>
+   <button id="goalBtn" class="tool" type="button"><span class="gx-knob"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4.5h11.5l-2.5 4 2.5 4H6"/></svg></span><span data-g="goals">Goals</span><em id="goalN">0</em></button>
+   <button id="skinBtn" class="tool" type="button"><span class="gx-knob"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span><span data-g="skins">Skins</span></button>
   </div>
   <div class="ups" id="ups"></div>
  </footer>
 </div>
 
 <div id="ov"><div class="pn" role="dialog" aria-modal="true"><h2 data-g="paused">Paused</h2>
- <button id="rsm" type="button" data-g="resume">Resume</button>
- <button id="tm" class="tg" type="button" role="switch"><span>Music</span><i></i></button><button id="ts" class="tg" type="button" role="switch"><span>Sound</span><i></i></button><button id="th" class="tg" type="button" role="switch"><span>Vibration</span><i></i></button>
- <div id="lang"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="th" lang="th">ไทย</button></div>
+ <button id="rsm" class="gx-send" type="button"><span class="tx" data-gl="resume"></span></button>
+ <button id="tm" class="tg" type="button" role="switch"><span>Music</span><i class="gx-sw"></i></button><button id="ts" class="tg" type="button" role="switch"><span>Sound</span><i class="gx-sw"></i></button><button id="th" class="tg" type="button" role="switch"><span>Vibration</span><i class="gx-sw"></i></button>
+ <div id="lang" class="gx-seg"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="th" lang="th">ไทย</button></div>
  <button id="prs" type="button">Restart wave</button></div></div>
 
-<div id="sheet" aria-hidden="true"><div id="shBack"></div><section role="dialog" aria-modal="true"><header><h2 id="shTitle">Goals</h2><button id="shClose" type="button" data-ga="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="shBody"></div></section></div>
+<div id="sheet" aria-hidden="true"><div id="shBack"></div><section role="dialog" aria-modal="true"><header><h2 id="shTitle">Goals</h2><button id="shClose" class="gx-knob" type="button" data-ga="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="shBody"></div></section></div>
 
 <div id="chat" aria-hidden="true" lang="en">
  <div id="chBg" aria-hidden="true"><div class="bg-surf"></div><div class="bg-tilt"><div class="bg-chk"></div></div></div>
  <div id="chBar">
   <div class="bar-title"><svg viewBox="0 0 24 24"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg><b>BOBAI</b><span class="ai" data-i18n="aiBadge">AI</span></div>
-  <button id="chSetBtn" class="ib" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="chSet" aria-label="Settings" title="Settings" data-i18n-aria="settings" data-i18n-title="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-  <button id="chClose" class="ib" type="button" aria-label="Close chat" title="Close chat" data-i18n-aria="close" data-i18n-title="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button id="chSetBtn" class="ib gx-knob" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="chSet" aria-label="Settings" title="Settings" data-i18n-aria="settings" data-i18n-title="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <button id="chClose" class="ib gx-knob" type="button" aria-label="Close chat" title="Close chat" data-i18n-aria="close" data-i18n-title="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  </div>
  <div id="chScrim"></div>
  <div id="chSet" role="dialog" aria-label="Settings" data-i18n-aria="settings">
   <div class="set-h" data-i18n="language">Language</div><div id="langList"></div>
   <div class="set-sep"></div>
-  <div class="set-row"><span data-i18n="talkingSfx">Talking SFX</span><button id="swSfx" class="sw" type="button" role="switch" aria-checked="true" aria-label="Talking SFX" data-i18n-aria="talkingSfx"></button></div>
-  <div class="set-row"><span data-i18n="reduceMotion">Reduce motion</span><button id="swMot" class="sw" type="button" role="switch" aria-checked="false" aria-label="Reduce motion" data-i18n-aria="reduceMotion"></button></div>
+  <div class="set-row"><span data-i18n="talkingSfx">Talking SFX</span><button id="swSfx" class="sw gx-sw" type="button" role="switch" aria-checked="true" aria-label="Talking SFX" data-i18n-aria="talkingSfx"></button></div>
+  <div class="set-row"><span data-i18n="reduceMotion">Reduce motion</span><button id="swMot" class="sw gx-sw" type="button" role="switch" aria-checked="false" aria-label="Reduce motion" data-i18n-aria="reduceMotion"></button></div>
  </div>
  <div id="chIn">
  <div class="ch-stage" id="chStage">
   <div id="bobWrap"><canvas id="bobCv"></canvas></div>
-  <div id="col"><div id="uMsg"></div><div id="bubble"><i id="tail"></i><div id="bubTxt"><div id="dots" role="status" aria-label="BOBAI is thinking…" data-i18n-aria="thinking"><i></i><i></i><i></i></div><span id="bTs"></span><span id="bTr"></span></div></div></div>
+  <div id="col"><div id="uMsg"></div><div id="bubble"><i id="tail"></i><div id="bubTxt"><div id="dots" role="status" aria-label="BOBAI is thinking…" data-i18n-aria="thinking"><div class="gx-dots"></div></div><span id="bTs"></span><span id="bTr"></span></div></div></div>
  </div>
  <div class="ch-dock">
   <div id="chips"></div>
-  <form id="chForm" autocomplete="off"><input id="chInput" type="text" maxlength="300" placeholder="Chat with BOBAI…" autocapitalize="sentences" autocomplete="off" autocorrect="on" enterkeyhint="send"><button id="chSend" type="submit" aria-label="Send" data-i18n-aria="send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg></button></form>
+  <form id="chForm" autocomplete="off"><input id="chInput" class="gx-neu" type="text" maxlength="300" placeholder="Chat with BOBAI…" autocapitalize="sentences" autocomplete="off" autocorrect="on" enterkeyhint="send"><button id="chSend" class="gx-knob" type="submit" aria-label="Send" data-i18n-aria="send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg></button></form>
  </div>
  </div>
 </div>
