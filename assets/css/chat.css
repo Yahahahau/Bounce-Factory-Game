@@ -106,3 +106,12 @@ body:not(.dark) #chBg .bg-chk{opacity:.6}
 .msg{max-width:84%;width:max-content;padding:8px 13px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:break-word;border-radius:18px;flex:none;user-select:text;-webkit-user-select:text}
 .msg.me{align-self:flex-end;color:var(--kt);background:color-mix(in srgb,var(--k1) 82%,var(--frame));border-bottom-right-radius:6px}
 .msg.bob{align-self:flex-start;color:var(--st);background:color-mix(in srgb,var(--s0) 78%,var(--frame));border-bottom-left-radius:6px}
+
+/* ---------- tablets and wide screens: the chat fills the screen, the conversation stays in a readable column ---------- */
+@media (min-width:640px) and (min-height:560px){
+ #chat{max-width:none;--side:max(20px,calc((100% - 860px)/2))}
+ #chBar{left:var(--side);right:var(--side);top:calc(env(safe-area-inset-top,0px) + 16px)}#chBar .ib{width:50px;height:50px}#chBar .bar-title{font-size:22px}
+ #chSet{right:var(--side);top:calc(env(safe-area-inset-top,0px) + 74px);width:280px}
+ #chIn{left:var(--side);right:var(--side)}.msg,#uMsg,#bubble{font-size:18px}#bubTxt{font-size:18px}.msg{max-width:74%;padding:11px 18px;border-radius:22px}
+ #chips button{font-size:16px;padding:11px 18px;border-radius:22px}#chInput{height:56px;font-size:18px;border-radius:26px}#chSend{width:56px;height:56px}
+}

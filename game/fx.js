@@ -5,7 +5,7 @@ const lite=()=>calm()?.3:fxQ;
 const glowing=()=>WD.dark||floodK>.5;                          /* additive light only shows on deep backgrounds */
 const mk=(n,o)=>Array.from({length:n},()=>({l:0,x:0,y:0,...o}));
 /* k: 0 spark, 1 shard, 2 ember, 3 smoke, 4 star, 5 bubble */
-const PS=mk(900,{k:0,vx:0,vy:0,s:0,a:0,w:0,d:.03,g:0,c:'#fff'}),TX=mk(24,{t:'',z:12}),RG=mk(36,{r:0,d:.05,w:3,c:'',f:0}),CF=mk(60,{sx:0,sy:0,mx:0,my:0,d:0}),EF=mk(120,{vx:0,vy:0,t:'n',q:0,a:0,w:0}),GL=mk(40,{r:0,d:.1,c:'#fff'}),RY=mk(14,{r:0,n:12,a:0,c:'#fff'}),LT=mk(26,{p:null,c:'#fff',w:3});
+const PS=mk(900,{k:0,vx:0,vy:0,s:0,a:0,w:0,d:.03,g:0,c:'#fff'}),TX=mk(24,{t:'',z:12}),RG=mk(36,{r:0,d:.05,w:3,c:'',f:0}),CF=mk(64,{sx:0,sy:0,mx:0,my:0,d:0,a:0,b:0,c:0,s:0}),EF=mk(120,{vx:0,vy:0,t:'n',q:0,a:0,w:0}),GL=mk(40,{r:0,d:.1,c:'#fff'}),RY=mk(14,{r:0,n:12,a:0,c:'#fff'}),LT=mk(26,{p:null,c:'#fff',w:3});
 let psAt=0;
 function take(pool,n,f){for(const p of pool){if(n<=0)break;if(p.l>0)continue;n--;p.l=1;f(p)}}
 /* round-robin: under pressure the oldest particles make room, so new hits always show */
@@ -30,20 +30,20 @@ function bolt(x0,y0,x1,y1,c,w){
 }
 /* a broken tile comes apart into its own four quarters */
 function shatter(b){let q=0;const p=b.position,big=b===boss;take(EF,big?28:4,o=>{const i=q++;o.q=i%4;o.t=big?'h':b.bf.t;const sx=o.q%2?1:-1,sy=o.q>1?1:-1;o.x=p.x+(big?(Math.random()-.5)*110:sx*12.5);o.y=p.y+(big?(Math.random()-.5)*60:sy*6.5);o.vx=sx*rnd(1,4)+b.bf.vx*.5;o.vy=sy*rnd(.6,2)-2.2+b.bf.vy*.5;o.a=0;o.w=(Math.random()-.5)*.34})}
-function coinsFly(x,y,n){let i=0;take(CF,n,o=>{o.sx=x;o.sy=y;o.mx=x+(Math.random()-.5)*140;o.my=y+30+Math.random()*60;o.d=-(i++)*.045})}
+function coinsFly(x,y,n){let i=0;y=Math.max(cam-30,Math.min(cam+VH+30,y));take(CF,n,o=>{o.sx=x;o.sy=y;o.mx=x+(Math.random()-.5)*190;o.my=y+(Math.random()<.5?-1:1)*(40+Math.random()*90);o.d=-(i++)*.04;o.a=Math.random()*6.3;o.b=Math.random()*.9;o.c=(Math.random()-.5)*2.4;o.s=(Math.random()<.5?-1:1)*(9+Math.random()*9)})}
 
 /* ---------- recipes ---------- */
-function hitFx(x,y,nx,ny,k,c,crit){                            /* sparks leave along the mirrored direction; k = impact strength 0..1 */
+function hitFx(x,y,nx,ny,k,c,crit){if(!sees(y))return;                            /* sparks leave along the mirrored direction; k = impact strength 0..1 */
  const a=Math.atan2(ny,nx);sparks(x,y,a,1.25,5+13*k,2,5+8*k,c);glow(x,y,16+22*k,c,.13);
  if(crit){rays(x,y,58,10,HOT);sparks(x,y,a,3.1,20,4,13,HOT);ring(x,y,46,HOT,5);flash(HOT,.12)}
 }
 function breakFx(b,c){
- const {x,y}=b.position,m=1+Math.min(1.6,combo*.07);
+ const {x,y}=b.position,m=1+Math.min(1.6,combo*.07);if(!sees(y))return;
  shatter(b);shards(x,y,12*m,6.5,c);sparks(x,y,0,3.15,14*m,3,8+3*m,c);embers(x,y,6*m,20,glowing()?'#ffd27a':c);smoke(x,y,3,15,glowing()?c:lift(c,.55));
  ring(x,y,34+10*m,c,4);glow(x,y,44*m,c,.08);if(combo>=4)rays(x,y,38+12*m,8,c);
  if(combo>=10){let n=0;for(const o of blocks){if(o===b||o.bf.dead||n>=2)continue;if(Math.hypot(o.position.x-x,o.position.y-y)<130){n++;bolt(x,y,o.position.x,o.position.y,HOT,2.6);glow(o.position.x,o.position.y,22,HOT,.14)}}}
 }
-function bombFx(x,y,r){
+function bombFx(x,y,r){if(!sees(y,r))return;
  glow(x,y,r*1.9,'#ffb02e',.045);glow(x,y,r*.95,'#ffffff',.09);rays(x,y,r*1.5,16,'#ff8a1f');ring(x,y,r*1.15,'#ff6a21',9,1);ring(x,y,r*1.7,'#ffb02e',4);
  sparks(x,y,0,3.15,56,5,17,'#ff8a1f');sparks(x,y,0,3.15,22,3,9,'#ffd23e');shards(x,y,20,10,'#ff6a21');embers(x,y,26,r*.6,'#ff9a2e');smoke(x,y,12,r*.42,WD.dark?'#5c4a8f':'#ffd3b0');flash('#ffd9a0',.34);
 }
@@ -56,18 +56,18 @@ function pullFx(x,y){
 function bossFx(x,y){
  for(let i=0;i<4;i++)ring(x,y,90+i*70,i%2?HOT:'#ffb02e',10-i*2,i?0:1);glow(x,y,230,'#ffb02e',.022);glow(x,y,130,'#ffffff',.05);rays(x,y,320,22,HOT);
  sparks(x,y,0,3.15,130,5,22,HOT);sparks(x,y,0,3.15,60,4,15,'#ffd23e');shards(x,y,70,13,MATS.h.c);embers(x,y,50,70,'#ff9a2e');smoke(x,y,18,44,WD.dark?'#6a57a8':lift(WD.heavy,.6));flash('#ffffff',.75);
- for(const o of blocks)if(!o.bf.dead&&o!==boss)bolt(x,y,o.position.x,o.position.y,HOT,4);
+ for(const o of blocks)if(!o.bf.dead&&o!==boss&&sees(o.position.y))bolt(x,y,o.position.x,o.position.y,HOT,4);
 }
 function feverFx(){
- for(let i=0;i<4;i++)ring(LX,LY,120+i*130,i%2?'#ffd23e':'#ffffff',9);rays(LX,LY,H,20,'#ffffff');flash('#ffffff',.5);
- sparks(LX,LY,-1.57,1.2,90,8,24,'#ffd23e');stars(W/2,H*.36,18,120,'#ffffff');for(let i=0;i<5;i++)bolt(LX,LY,rnd(20,W-20),rnd(10,H*.5),'#ffffff',4);
+ for(let i=0;i<4;i++)ring(W/2,VY(1),120+i*130,i%2?'#ffd23e':'#ffffff',9);rays(W/2,VY(1),VH,20,'#ffffff');flash('#ffffff',.5);
+ sparks(W/2,VY(1),-1.57,1.2,90,8,24,'#ffd23e');stars(W/2,VY(.36),18,120,'#ffffff');for(let i=0;i<5;i++)bolt(W/2,VY(1),rnd(20,W-20),VY(rnd(.02,.5)),'#ffffff',4);
 }
-function clearFx(){for(let i=0;i<5;i++)later(i*130,()=>{if(phase!=='clear')return;const x=rnd(50,W-50),y=rnd(60,H*.5),c=[HOT,WD.main,TILE.c,TILE.b,TILE.s][i];ring(x,y,70,c,5);glow(x,y,70,c,.06);sparks(x,y,0,3.15,38,3,12,c);stars(x,y,6,40,c)})}
+function clearFx(){for(let i=0;i<5;i++)later(i*130,()=>{if(phase!=='clear')return;const x=rnd(50,W-50),y=VY(rnd(.1,.55)),c=[HOT,WD.main,TILE.c,TILE.b,TILE.s][i];ring(x,y,70,c,5);glow(x,y,70,c,.06);sparks(x,y,0,3.15,38,3,12,c);stars(x,y,6,40,c)})}
 function drainFx(x){sparks(x,H+4,-1.57,.7,26,3,11,HOT);ring(x,H+6,42,HOT,4);smoke(x,H+2,5,14,lift(HOT,.5))}
 
 /* ---------- simulation, 60 Hz ---------- */
 function fxStep(){
- if(feverT>0&&phase==='play'&&!calm()){embers(rnd(0,W),H,2.4,8,Math.random()<.5?'#ffe27a':'#ffffff');if(simN%46===0)bolt(Math.random()<.5?0:W,rnd(40,H*.8),rnd(W*.25,W*.75),rnd(40,H*.8),'#ffffff',2.6)}
+ if(feverT>0&&phase==='play'&&!calm()){embers(rnd(0,W),VY(1),2.4,8,Math.random()<.5?'#ffe27a':'#ffffff');if(simN%46===0)bolt(Math.random()<.5?0:W,VY(rnd(.08,.8)),rnd(W*.25,W*.75),VY(rnd(.08,.8)),'#ffffff',2.6)}
  for(const p of PS){if(p.l<=0)continue;
   p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.d;p.a+=p.w;
   if(p.k===0||p.k===1){p.vx*=.965;p.vy*=.965;if(p.x<1||p.x>W-1){p.vx*=-.6;p.x=p.x<1?1:W-1}if(p.y>H-2&&p.vy>0&&p.k===1){p.vy*=-.45;p.vx*=.7;p.y=H-2;p.w*=.6}}
@@ -75,7 +75,7 @@ function fxStep(){
  popStep();for(const o of TX)if(o.l>0)o.l-=o.d;
  for(const o of RG)if(o.l>0)o.l-=o.d;for(const o of GL)if(o.l>0)o.l-=o.d;for(const o of RY)if(o.l>0)o.l-=.06;for(const o of LT)if(o.l>0)o.l-=.1;
  for(const o of EF){if(o.l<=0)continue;o.vy+=.26;o.vx*=.985;o.x+=o.vx;o.y+=o.vy;o.a+=o.w;if(o.y>H-6&&o.vy>0){o.vy*=-.42;o.y=H-6;o.w*=.6}o.l-=.02}
- for(const o of CF){if(o.l<=0)continue;o.d+=.028;if(o.d>=1){o.l=0;coinLand()}}
+ for(const o of CF){if(o.l<=0)continue;o.d+=.024;if(o.d>=1){o.l=0;coinLand()}}
  flashA*=.8;if(flashA<.01)flashA=0;
 }
 /* move every effect by s steps. Drawing shifts them back between the last two steps and then returns them */
@@ -84,7 +84,7 @@ function fxShift(s){
  for(const p of PS)if(p.l>0){p.x+=p.vx*s;p.y+=p.vy*s;p.l-=p.d*s;if(p.k!==2)p.a+=p.w*s}
  for(const o of EF)if(o.l>0){o.x+=o.vx*s;o.y+=o.vy*s;o.a+=o.w*s;o.l-=.02*s}
  for(const o of TX)if(o.l>0)o.l-=o.d*s;for(const o of RG)if(o.l>0)o.l-=o.d*s;for(const o of GL)if(o.l>0)o.l-=o.d*s;for(const o of RY)if(o.l>0)o.l-=.06*s;for(const o of LT)if(o.l>0)o.l-=.1*s;
- for(const o of CF)if(o.l>0)o.d+=.028*s;
+ for(const o of CF)if(o.l>0)o.d+=.024*s;
 }
 function fxClear(){for(const a of [PS,TX,RG,CF,EF,GL,RY,LT])a.forEach(o=>o.l=0);flashA=0}
 
@@ -115,7 +115,7 @@ function fxOver(){
  for(const o of LT){if(o.l<=0)continue;const j=o.l>.5?1.6:.8;ctx.beginPath();o.p.forEach((q,i)=>{const x=q[0]+(i&&i<o.p.length-1?rnd(-j,j):0),y=q[1]+(i&&i<o.p.length-1?rnd(-j,j):0);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
   ctx.globalAlpha=o.l*.4;ctx.strokeStyle=o.c;ctx.lineWidth=o.w*3.4;ctx.stroke();ctx.globalAlpha=Math.min(1,o.l*1.6);ctx.lineWidth=o.w;ctx.stroke();ctx.strokeStyle='#ffffff';ctx.lineWidth=o.w*.45;ctx.stroke()}
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
- if(flashA>0){ctx.globalAlpha=flashA;ctx.fillStyle=flashC;ctx.fillRect(-20,-20,W+40,H+80);ctx.globalAlpha=1}
+ if(flashA>0){ctx.globalAlpha=flashA;ctx.fillStyle=flashC;ctx.fillRect(-20,cam-40,W+40,VH+80);ctx.globalAlpha=1}
 }
 
 /* ---------- ball trails: built from the ball's true path, bounce corners included. Each skin leaves its own ---------- */

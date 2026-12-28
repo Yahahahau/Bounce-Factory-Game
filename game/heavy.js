@@ -35,7 +35,7 @@ function sense(){
 const LATER=[];const later=(ms,f)=>LATER.push({t:ms,f});
 function laterStep(){for(let i=LATER.length-1;i>=0;i--)if((LATER[i].t-=STEP)<=0){const f=LATER[i].f;LATER.splice(i,1);f()}}
 function drawVignette(g){                                      /* edges sink while time is slow */
- if(camK<.02)return;const k=Math.min(1,camK),q=g.createRadialGradient(SM.x,SM.y,W*.28,SM.x,SM.y,H*.95);q.addColorStop(0,'rgba(8,6,30,0)');q.addColorStop(1,'rgba(8,6,30,'+(.42*k).toFixed(3)+')');g.fillStyle=q;g.fillRect(0,0,W,H+80);
+ if(camK<.02)return;const k=Math.min(1,camK),q=g.createRadialGradient(SM.x,SM.y,W*.28,SM.x,SM.y,VH*.95);q.addColorStop(0,'rgba(8,6,30,0)');q.addColorStop(1,'rgba(8,6,30,'+(.42*k).toFixed(3)+')');g.fillStyle=q;g.fillRect(0,cam-40,W,VH+80);
 }
 
 /* ---------- The combo number: a slab of metal. It falls, slams, squashes, cracks the tray, and topples when the combo dies ---------- */
@@ -66,12 +66,12 @@ function numHit(v){                                            /* the combo went
  NUM.t=0;NUM.air=true;NUM.amp=ten?1.5:1;
 }
 function numLand(){
- const v=NUM.v,y=H*.69+NS*.36,ten=v%10===0,m=Math.min(1,v/25),hw=Math.min(NUM.w,W-50)/2,c=v>=10?HOT:WD.main,dust=WD.dark?'#8a78d8':lift(c,.55);NUM.air=false;
+ const v=NUM.v,y=VY(.66)+NS*.36,ten=v%10===0,m=Math.min(1,v/25),hw=Math.min(NUM.w,W-50)/2,c=v>=10?HOT:WD.main,dust=WD.dark?'#8a78d8':lift(c,.55);NUM.air=false;
  shk=Math.max(shk,(ten?1.9:.45+m*.8));buzz(ten?[24,18,34]:7+m*9|0);AU.play('brk',.35+.4*m,.42,60);if(ten)AU.play('hit',1,.3);
  for(const s of [-1,1]){sparks(W/2+s*hw*.8,y,s>0?-.25:-2.9,.5,(ten?22:7)+8*m,3,7+7*m,c);smoke(W/2+s*hw*.6,y,(ten?7:3),16+10*m,dust)}
  shards(W/2,y,(ten?20:4)+8*m,5+4*m,c);ring(W/2,y-30,ten?230:90+50*m,c,ten?12:5);
  if(v>=5||ten){NUM.cl=1;NUM.cr=[];const n=ten?15:6+m*6|0;for(let i=0;i<n;i++){let a=i/n*6.283+rnd(-.2,.2),x=Math.cos(a)*hw*.75,yy=Math.sin(a)*52,L=rnd(26,60)*(ten?1.9:.8+m*.6);const p=[[x,yy]];for(let q=0;q<4;q++){a+=rnd(-.5,.5);x+=Math.cos(a)*L/4;yy+=Math.sin(a)*L/4;p.push([x,yy])}NUM.cr.push(p)}}
- if(ten&&v>=10){flash(c,.22);rays(W/2,H*.69,260,18,c);if(v>=20)setSlow(.3,40,70,420,W/2,H*.62,1.07)}
+ if(ten&&v>=10){flash(c,.22);rays(W/2,VY(.66),260,18,c);if(v>=20&&v<=60)setSlow(.3,40,70,420,W/2,VY(.6),1.07)}
 }
 function numStep(dt){                                          /* dt already bent by slow motion, but never slower than a third */
  if(NUM.t<1e8)NUM.t+=dt;if(NUM.air&&NUM.t>=FALL)numLand();if(NUM.cl>0)NUM.cl-=dt/900;
@@ -80,7 +80,7 @@ function numStep(dt){                                          /* dt already ben
 }
 function numReset(){NUM.v=0;NUM.gone=null;NUM.cl=0;NUM.t=1e9;NUM.air=false;LATER.length=0}
 function drawNumber(g,hotT){
- const x=W/2,y=H*.69;
+ const x=W/2,y=VY(.66);
  if(NUM.cl>0&&NUM.cr.length){g.save();g.translate(x,y);g.strokeStyle=hotT?'rgba(255,255,255,.75)':mix(WD.ink,.5);g.lineCap=g.lineJoin='round';g.globalAlpha=Math.min(1,NUM.cl*1.6);for(const p of NUM.cr){for(let i=1;i<p.length;i++){g.lineWidth=3.4*(1-i/p.length)+.5;g.beginPath();g.moveTo(p[i-1][0],p[i-1][1]);g.lineTo(p[i][0],p[i][1]);g.stroke()}}g.restore()}
  const G=NUM.gone;if(combo<2&&!G)return;if(!G)numBuild(combo,combo>=10,hotT);
  const w=NUM.w,h=NUM.h,fit=Math.min(1,(W-44)/w),foot=NS*.5+4+NS*.36+NUM.dep;                /* foot: where it stands */
@@ -91,7 +91,7 @@ function drawNumber(g,hotT){
  g.save();g.globalAlpha=al;g.translate(x,y-NS*.5-4+foot*1+dy);if(G)g.translate(G.d*w*fit*.42,0);g.rotate(rot);if(G)g.translate(-G.d*w*fit*.42,0);g.scale(s*fit*qx,s*fit*qy);
  if(NUM.air&&!G){g.globalAlpha=al*.5;g.fillStyle=mix(WD.ink,.22);g.beginPath();g.ellipse(0,-dy/(s*fit),w*.46,10,0,0,6.2832);g.fill();g.globalAlpha=al}
  g.drawImage(NUM.side,-w/2,-foot,w,h);
- const q=G?0:Math.max(0,Math.min(1,comboT/COMBO_T)),top=NS*.5+4-NS*.38,bot=NS*.5+4+NS*.38,cy=bot-(bot-top)*q;   /* the colour drains with the timer */
+ const q=G?0:Math.max(0,Math.min(1,comboT/comboLen())),top=NS*.5+4-NS*.38,bot=NS*.5+4+NS*.38,cy=bot-(bot-top)*q;   /* the colour drains with the timer */
  if(q>0){g.beginPath();g.rect(-w/2,-foot+cy,w,h);g.clip();g.drawImage(NUM.fill,-w/2,-foot,w,h)}
  g.restore();
 }

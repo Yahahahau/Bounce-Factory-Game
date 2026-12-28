@@ -5,7 +5,7 @@
 เป็นเว็บ static ล้วน ไม่มีขั้นตอน build
 
 **เล่น:** https://yahahahau.github.io/Bounce-Factory-Game/
-เวอร์ชันก่อนหน้า: branch `ceramic` (ก่อนฟิสิกส์ใหม่), `porcelain` (ขาวดำ), `alive` (การ์ตูนสีสด) และ `classic` (ดั้งเดิม)
+เวอร์ชันก่อนหน้า: branch `heavy-v1` (สนามสั้น ก่อนกล้องและรีเบิร์ธ), `ceramic` (ก่อนฟิสิกส์ใหม่), `porcelain` (ขาวดำ), `alive` (การ์ตูนสีสด) และ `classic` (ดั้งเดิม)
 
 ## โครงสร้าง
 
@@ -17,12 +17,14 @@ assets/css/chat.css        หน้าตาแชท BOBAI
 assets/fonts/              ฟอนต์ Anuphan (ไทย + อังกฤษ, SIL OFL)
 assets/local-preview.js    ใช้เฉพาะตอนดับเบิลคลิกเปิด index.html (file://) บนเว็บจริงไม่ถูกโหลด
 audio/                     เพลงและเสียงเอฟเฟกต์
-sprites/                   sprite sheet (PNG) + ตำแหน่งเฟรม (XML)
+sprites/                   sprite sheet (PNG) + ตำแหน่งเฟรม (XML) และ coin-face.png หน้าเหรียญที่ตัดจากชีตเดิม (coin.png/xml เก็บไว้เป็นต้นฉบับ เกมไม่ได้โหลด)
 game/assets.js             path ของไฟล์ทั้งหมดรวมไว้ที่นี่
 game/core.js               ระบบเซฟ (localStorage) และข้อความในเกม EN/TH
 game/audio.js              ระบบเสียง
 game/impact.js             เอฟเฟกต์ตอนชน
-game/coin-icon.js          ไอคอนเหรียญหมุนบน HUD
+game/coin3d.js             เหรียญ 3D (WebGL + เชดเดอร์) ทั้งตัวนับและเหรียญที่บิน
+game/camera.js             กล้องตามลูกบอล ฐานยิงเลื่อนขึ้น แผนที่ขอบขวา ความกว้างสนามตามจอ
+game/rebirth.js            รีเบิร์ธ: เงื่อนไข ตัวคูณเหรียญ เพดานเลเวลอัปเกรด
 game/bobai-chat.js         หน้าแชท BOBAI ประวัติแชท และความรู้เรื่องเกม EN/TH
 game/bob-brain.js          สมองออฟไลน์ของ BOBAI: เข้าใจคำพิมพ์ผิด สั่งงานในเกม โค้ช มินิเกม
 game/art.js                งานวาด: วัสดุ บล็อก ลูกบอล บอส สนาม

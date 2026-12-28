@@ -97,17 +97,20 @@ function drawBoss(g,b,f,now){
 }
 
 /* ---------- static background: the frame and a sunken tray with a faint dot grid ---------- */
-const bgc=document.createElement('canvas');
+const bgA=document.createElement('canvas'),bgB=document.createElement('canvas');   /* a repeating stretch of tray, and its rounded top end */
 function trayPath(g){rr(g,0,0,W,H+80,[20,20,0,0])}
 function drawBg(){
- if(bgc.width!==cv.width||bgc.height!==cv.height){bgc.width=cv.width;bgc.height=cv.height}
- const g=bgc.getContext('2d'),K=dpr*sc,D=WD.dark;g.setTransform(1,0,0,1,0,0);g.fillStyle=WD.frame;g.fillRect(0,0,bgc.width,bgc.height);
- g.setTransform(K,0,0,K,dpr*ox,dpr*oy);
- g.save();g.shadowColor=D?'rgba(255,255,255,.12)':'rgba(255,255,255,.95)';g.shadowBlur=0;g.shadowOffsetY=1.5*K;g.fillStyle=WD.field;trayPath(g);g.fill();g.restore();
- g.save();trayPath(g);g.clip();g.fillStyle=mix(WD.ink,D?.13:.12);for(let y=24;y<H;y+=24)for(let x=(W%24)/2+12;x<W;x+=24)g.fillRect(x-.8,y-.8,1.6,1.6);
- /* inner shadow: stroke outside the clip, its shadow falls inside */
- g.shadowColor=D?'rgba(4,2,20,.6)':mix(WD.ink,.26);g.shadowBlur=7*K;g.shadowOffsetY=3*K;g.strokeStyle=WD.frame;g.lineWidth=14;rr(g,-7,-7,W+14,H+100,[27,27,0,0]);g.stroke();g.restore();
+ const K=dpr*sc,D=WD.dark,w=cv.width,dots=(g,a,b)=>{g.fillStyle=mix(WD.ink,D?.13:.12);for(let y=a;y<b;y+=24)for(let x=(W%24)/2+12;x<W;x+=24)g.fillRect(x-.8,y-.8,1.6,1.6)};
+ const body=(c,h,y0)=>{c.width=w;c.height=Math.ceil(h*K);const g=c.getContext('2d');g.fillStyle=WD.frame;g.fillRect(0,0,c.width,c.height);g.setTransform(K,0,0,K,dpr*ox,-y0*K);return g};
+ const shade=(g,y,hh,r)=>{g.shadowColor=D?'rgba(4,2,20,.6)':mix(WD.ink,.26);g.shadowBlur=7*K;g.shadowOffsetY=3*K;g.strokeStyle=WD.frame;g.lineWidth=14;rr(g,-7,y,W+14,hh,r);g.stroke()};
+ let g=body(bgA,VH+PAD/sc+50,0);g.save();g.fillStyle=WD.field;g.fillRect(0,-10,W,VH+200);g.beginPath();g.rect(0,-10,W,VH+300);g.clip();dots(g,0,VH+120);shade(g,-200,VH+700,[0,0,0,0]);g.restore();
+ g=body(bgB,70,-30);g.save();g.shadowColor=D?'rgba(255,255,255,.12)':'rgba(255,255,255,.95)';g.shadowOffsetY=1.5*K;g.fillStyle=WD.field;trayPath(g);g.fill();g.restore();
+ g.save();trayPath(g);g.clip();dots(g,24,60);shade(g,-7,H+100,[27,27,0,0]);g.restore();
  buildSprites(K);
+}
+function paintBg(g,c){
+ const K=dpr*sc,Y=y=>Math.round((PAD-c*sc+y*sc)*dpr),m=Math.floor((c-PAD/sc)/24);g.drawImage(bgA,0,Y(m*24));
+ if(c<44){g.fillStyle=WD.frame;g.fillRect(-20,-40,cv.width+40,Math.max(0,Y(-30)+40));g.drawImage(bgB,0,Y(-30))}
 }
 /* a wall answers a hit with a short dark press that fades */
 const WB=Array.from({length:8},()=>({s:0,p:0,a:0}));

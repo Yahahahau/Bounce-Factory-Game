@@ -39,8 +39,10 @@ function drawKeys(){
 
 /* ---------- Launch button: letters fall away and the plane takes over while balls are in play ---------- */
 const go=$('#go');
-function setGo(v){go.disabled=!v;go.classList.toggle('busy',!v)}
-go.onclick=()=>{if(started&&!balls.length&&!paused)launch()};
+/* the plane flies off with the shot, then the bar along the button fills until the next one is ready */
+let goT=0;function goPulse(){go.classList.add('busy');clearTimeout(goT);goT=setTimeout(()=>go.classList.remove('busy'),420)}
+let goP=-1;function goFrame(){const p=phase==='play'?Math.max(0,Math.min(1,1-reload/reloadMs())):0,q=Math.round(p*200);if(q!==goP){goP=q;go.style.setProperty('--r',p.toFixed(3));go.classList.toggle('wait',p<1)}}
+go.onclick=()=>{if(started&&!paused)launch()};
 /* split into letters; Thai marks stay on their base letter */
 function letters(e,t){
  e.textContent='';e.setAttribute('aria-label',t);const a=[];for(const c of t){if(a.length&&/[\u0E31\u0E33-\u0E3A\u0E47-\u0E4E]/.test(c))a[a.length-1]+=c;else a.push(c)}
@@ -98,6 +100,7 @@ function makeRow(){
 function fillSheet(){
  const body=$('#shBody');body.textContent='';body.className=sheetTab;$('#shTitle').textContent=gt(Maker.open?'make':sheetTab);
  if(Maker.open){Maker.fill(body);return}
+ if(sheetTab==='rebirth'){fillRebirth(body);return}
  body.append(el('p','note',sheetTab==='goals'?gt('payNote',{n:x1(rate())}):gt('skinNote')));
  if(sheetTab==='skins')body.append(makeRow());
  if(sheetTab==='goals')save.goals.forEach((g,i)=>{
@@ -112,7 +115,7 @@ function fillSheet(){
   b.append(cvs,el('b','',gt('sk_'+s.id)),el('span','',on?gt('wearing'):own?gt('wear'):gt('buy',{n:fmt(s.cost)})),el('em','',s.bonus?'+'+pct(bonusOf(s.id))+'%':'—'));b.lastChild.setAttribute('aria-label',s.bonus?gt('bonus',{n:pct(bonusOf(s.id))}):gt('noBonus'));if(!own&&save.coins<s.cost)b.classList.add('poor');
   b.onclick=()=>{if(!own){if(save.coins<s.cost){AU.deny();return}save.coins-=s.cost;save.own.push(s.id);dirty=true;AU.play('buy',.9)}else AU.play('click',.8);save.skin=s.id;persist();fillSheet()};body.append(b)});
 }
-$('#goalBtn').onclick=()=>openSheet('goals');$('#skinBtn').onclick=()=>openSheet('skins');$('#shClose').onclick=closeSheet;$('#shBack').addEventListener('pointerdown',closeSheet);
+$('#goalBtn').onclick=()=>openSheet('goals');$('#skinBtn').onclick=()=>openSheet('skins');$('#rbBtn').onclick=()=>{rbSure=false;openSheet('rebirth')};$('#shClose').onclick=closeSheet;$('#shBack').addEventListener('pointerdown',closeSheet);
 
 /* ---------- Theme and text ---------- */
 function theme(){
@@ -129,17 +132,17 @@ function gameTexts(){                                         /* called whenever
 
 /* ---------- HUD ---------- */
 let uiT=0,uiTxt='',uiWave=0,coinsShown=save.coins,hintT=0;const coinsEl=$('#coins'),waveEl=$('#wave'),coinsBox=$('.coins'),rateEl=$('#rate'),track=$('#track');
-let landT=0;function coinLand(){const n=performance.now();if(n-landT<70||calm())return;landT=n;coinsBox.animate([{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
+let landT=0;function coinLand(){Coin3D.kick();const n=performance.now();if(n-landT<70||calm())return;landT=n;coinsBox.animate([{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
 function uiFrame(dt,now){
  if(coinsShown!==save.coins){const d=save.coins-coinsShown;coinsShown=Math.abs(d)<.5?save.coins:coinsShown+d*(1-Math.exp(-Math.min(dt,100)/110))}
  const t=fmt(coinsShown);if(t!==uiTxt){uiTxt=t;coinsEl.textContent=t}
- CoinIcon.tick(now);
+ goFrame();
  if((hintT+=dt)>400){hintT=0;hint()}
- if(!dirty||now-uiT<90)return;uiT=now;dirty=false;drawKeys();const rt=gt('rate',{n:x1(rate())});if(rateEl.textContent!==rt)rateEl.textContent=rt;
+ if(!dirty||now-uiT<90)return;uiT=now;dirty=false;drawKeys();rbBadge();const rt=gt('rate',{n:x1(rate())});if(rateEl.textContent!==rt)rateEl.textContent=rt;
  if(uiWave!==hudWave){uiWave=hudWave;if(!calm()&&rateEl.textContent)rateEl.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.34,1.56,.64,1)'});waveEl.textContent=gt('wave',{n:hudWave});const s=(hudWave-1)%5;[...track.children].forEach((e,i)=>{e.classList.toggle('done',i<s);e.classList.toggle('now',i===s)})}
 }
 
 /* ---------- Start ---------- */
-theme();spawnWave();new ResizeObserver(resize).observe(cv);resize();BobChat.setTexts();badge();BobChat.headIcon($('#bobIcon'));requestAnimationFrame(frame);
+theme();setArea(areaFor(wave),false);spawnWave();new ResizeObserver(resize).observe(cv);resize();BobChat.setTexts();badge();BobChat.headIcon($('#bobIcon'));requestAnimationFrame(frame);
 /* canvas text needs the font before the first big letters are drawn */
 if(document.fonts)Promise.all(['500 20px "Anuphan"','700 14px "Anuphan"'].map(f=>document.fonts.load(f,'Aก'))).catch(()=>{});

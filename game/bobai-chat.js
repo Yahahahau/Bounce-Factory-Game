@@ -10,7 +10,7 @@ const BobChat=(()=>{
     ========================================================= */
  const I18N={
   en:{name:'English',short:'EN',
-   s:{fever:'The bead sliding along the top is the Fever meter. Hitting and breaking blocks pushes it to the end. Then the tray floods with hot colour for {F} seconds, with double damage and double coins.',boss:'Every fifth wave is a boss. The ring around its lens is its health. It drops in helper blocks, and it speeds up below 40% health. Next boss: wave {nb}, {bh} HP.',pull:'Tap anywhere while the ball is flying and every ball swerves there. You get 3 pulls per shot, and every {pe} blocks you break gives one back.',goals:'There are always three goals. Finish one, tap Goals, claim the coins, and a harder one takes its place.',skins:'Tap Skins to dress up the ball. Skins you buy raise the coins you earn, and the bonus grows with every wave. You can also design your own ball with any colours, for free.',ph:'Chat with BOBAI…',phOff:'Ask or tell BOBAI…',send:'Send',close:'Close chat',open:'Open BOBAI chat',language:'Language',settings:'Settings',talkingSfx:'Talking SFX',clearChat:'Clear chat and name',cleared:'All cleared. Fresh start!',you:'You',reduceMotion:'Reduce motion',more:'More',aiBadge:'AI',thinking:'BOBAI is thinking…',ln_en:'English',ln_th:'Thai',
+   s:{fever:'The bead sliding along the top is the Fever meter. Hitting and breaking blocks pushes it to the end. Then the tray floods with hot colour for {F} seconds, with double damage and double coins.',boss:'Every fifth wave is a boss. The ring around its lens is its health. It drops in helper blocks, and it speeds up below 40% health. Next boss: wave {nb}, {bh} HP.',pull:'Tap quickly anywhere while a ball is flying and every ball curves there. You hold up to 3 pulls. Every shot and every {pe} broken blocks give one back. Dragging aims instead.',goals:'There are always three goals. Finish one, tap Goals, claim the coins, and a harder one takes its place.',skins:'Tap Skins to dress up the ball. Skins you buy raise the coins you earn, and the bonus grows with every wave. You can also design your own ball with any colours, for free.',ph:'Chat with BOBAI…',phOff:'Ask or tell BOBAI…',send:'Send',close:'Close chat',open:'Open BOBAI chat',language:'Language',settings:'Settings',talkingSfx:'Talking SFX',clearChat:'Clear chat and name',cleared:'All cleared. Fresh start!',you:'You',reduceMotion:'Reduce motion',more:'More',aiBadge:'AI',thinking:'BOBAI is thinking…',ln_en:'English',ln_th:'Thai',
     greetBack:'Welcome back! Anything else I can help with?',langSet:'Okay, I\'ll chat in English!',
     errPerm:'You haven\'t allowed me to use Claude, so I can\'t chat freely. Switching to offline mode: I can only answer questions about the game.',
     errRate:'You\'re asking a bit fast. Give me a moment and try again.',errGen:'I can\'t reach my brain right now. Please try again.',
@@ -23,18 +23,18 @@ const BobChat=(()=>{
     upNo:'You can\'t afford anything yet. The cheapest is {name} for {cost}, {need} more coins to go.',
     nmp:'Power (damage)',nmc:'Coins (coin value)',nmb:'Bounce',nms:'Speed',nmn:'Balls (one more per shot)',nmx:'Crit (chance of triple damage)',
     combo:'Each block you break gives Combo +1, shown as the giant number. Break the next within {T} seconds or it resets. Every Combo adds a 5% coin bonus. The timer freezes between waves.',
-    wave:'You\'re on wave {wave}, arena {w}×{h}. It grows each wave up to {mw}×{mh}. Every 5 waves you enter a new world, and every fifth wave is a boss. Base HP rises about 8% per wave.',
+    wave:'You\'re on wave {wave}: {left} blocks left in a tower of {rows} rows. Towers get taller every wave, the camera follows your ball, and the launcher climbs as you clear the bottom. Every 5 waves you enter a new world, and every fifth wave is a boss. Base HP rises about 8% per wave.',
     blocks:'Tiles in the world\'s main colour are normal. The deep-toned one (pale in dark worlds) has 3× HP. Yellow pays more coins, the purple capsule bounces hard, the orange target explodes, pink split in two gives you an extra ball, and the striped one can\'t be broken.',
     stats:'Coins {coins}, wave {wave}, best Combo {combo}, blocks broken {broken}, bosses beaten {boss}, shots taken {runs}.',
     stuck:'If a ball loops for 3 seconds the game steers it toward a block. You can also tap to pull it. Still stuck? Pause and choose Restart wave. Coins and upgrades are kept.',
     sound:'Tap pause at the top right to switch Music, Sound and Vibration.',
     coins:'You earn coins on every hit and a bigger payout when a block breaks. Coin tiles, long Combos and Fever pay more, and Goals pay coins too. All of it grows with every wave.',
-    how:'Drag to aim, let go to shoot. While the ball is flying, tap anywhere to pull it there: 3 pulls per shot, refilled by breaking blocks. Clear every block to move on, and spend coins on the upgrade keys below.',
+    how:'Drag to aim, let go to shoot. You never have to wait for the balls: the launcher reloads in a moment and you can fire again. A quick tap pulls every ball to your finger. Clear every block to move on, and spend coins on the upgrade keys.',
     sad:'It\'s okay, everyone has a bad round. Take it one wave at a time. I\'m cheering for you.',
     who:'I\'m BOBAI, the assistant of Bounce Factory.',
     help:'I\'m in offline mode. Ask me about how to play, upgrades, Combo, Fever, bosses, blocks, goals, skins or your stats.'}},
   th:{name:'ไทย',short:'TH',script:/[฀-๿]/,
-   s:{fever:'เม็ดกลมเหนือสนามคือเกจ Fever ชนและทำบล็อกแตกแล้วมันจะเลื่อนไปจนสุดราง จากนั้นสนามจะกลายเป็นสีชมพูส้ม ได้ดาเมจ ×2 และเหรียญ ×2 นาน {F} วินาที',boss:'ทุก ๆ 5 Wave จะเจอบอส วงแหวนรอบเลนส์คือเลือดของมัน มันจะสร้างบล็อกออกมาช่วย และเร็วขึ้นเมื่อเลือดต่ำกว่า 40% บอสตัวต่อไปอยู่ Wave {nb} มี HP {bh}',pull:'ระหว่างลูกบอลลอยอยู่ แตะตรงไหนก็ได้ ลูกบอลทุกลูกจะพุ่งไปทางนั้น ใช้ได้ 3 ครั้งต่อการยิง และได้คืน 1 ครั้งทุก {pe} บล็อกที่แตก',goals:'มีภารกิจทีละ 3 อย่าง ทำเสร็จแล้วกดปุ่มภารกิจเพื่อรับเหรียญ แล้วจะได้อันใหม่ที่ยากขึ้น',skins:'กดปุ่มสกินเพื่อแต่งตัวให้ลูกบอล สกินที่ซื้อจะเพิ่มเหรียญที่ได้ และโบนัสโตขึ้นทุก Wave หรือจะออกแบบลูกบอลเองเลือกสีเองก็ได้ ฟรี',ph:'คุยกับ BOBAI ได้เลย…',phOff:'ถามหรือสั่ง BOBAI…',send:'ส่ง',close:'ปิดแชท',open:'เปิดแชท BOBAI',language:'ภาษา',settings:'การตั้งค่า',talkingSfx:'เสียงพูด',clearChat:'ล้างแชทและชื่อ',cleared:'ล้างให้หมดแล้ว เริ่มใหม่กัน!',you:'เธอ',reduceMotion:'ลดการเคลื่อนไหว',more:'เพิ่มเติม',aiBadge:'AI',thinking:'BOBAI กำลังคิด…',ln_en:'อังกฤษ',ln_th:'ไทย',
+   s:{fever:'เม็ดกลมเหนือสนามคือเกจ Fever ชนและทำบล็อกแตกแล้วมันจะเลื่อนไปจนสุดราง จากนั้นสนามจะกลายเป็นสีชมพูส้ม ได้ดาเมจ ×2 และเหรียญ ×2 นาน {F} วินาที',boss:'ทุก ๆ 5 Wave จะเจอบอส วงแหวนรอบเลนส์คือเลือดของมัน มันจะสร้างบล็อกออกมาช่วย และเร็วขึ้นเมื่อเลือดต่ำกว่า 40% บอสตัวต่อไปอยู่ Wave {nb} มี HP {bh}',pull:'ระหว่างลูกบอลลอยอยู่ แตะเร็ว ๆ ตรงไหนก็ได้ ลูกบอลทุกลูกจะโค้งไปทางนั้น เก็บไว้ได้ 3 ครั้ง ได้คืนทุกครั้งที่ยิงและทุก {pe} บล็อกที่แตก ถ้าลากจะเป็นการเล็งแทน',goals:'มีภารกิจทีละ 3 อย่าง ทำเสร็จแล้วกดปุ่มภารกิจเพื่อรับเหรียญ แล้วจะได้อันใหม่ที่ยากขึ้น',skins:'กดปุ่มสกินเพื่อแต่งตัวให้ลูกบอล สกินที่ซื้อจะเพิ่มเหรียญที่ได้ และโบนัสโตขึ้นทุก Wave หรือจะออกแบบลูกบอลเองเลือกสีเองก็ได้ ฟรี',ph:'คุยกับ BOBAI ได้เลย…',phOff:'ถามหรือสั่ง BOBAI…',send:'ส่ง',close:'ปิดแชท',open:'เปิดแชท BOBAI',language:'ภาษา',settings:'การตั้งค่า',talkingSfx:'เสียงพูด',clearChat:'ล้างแชทและชื่อ',cleared:'ล้างให้หมดแล้ว เริ่มใหม่กัน!',you:'เธอ',reduceMotion:'ลดการเคลื่อนไหว',more:'เพิ่มเติม',aiBadge:'AI',thinking:'BOBAI กำลังคิด…',ln_en:'อังกฤษ',ln_th:'ไทย',
     greetBack:'กลับมาคุยต่อแล้วนะ มีอะไรให้ช่วยอีกไหม',langSet:'ได้เลย ต่อไปนี้คุยภาษาไทยนะ!',
     errPerm:'คุณยังไม่ได้อนุญาตให้ฉันใช้ Claude ฉันเลยคุยอิสระไม่ได้ ตอนนี้สลับเป็นโหมดออฟไลน์ ตอบได้เฉพาะเรื่องในเกมนะ',
     errRate:'ถามถี่ไปหน่อยนะ รอสักครู่แล้วลองใหม่',errGen:'ตอนนี้ฉันติดต่อสมองไม่ได้ ลองส่งใหม่อีกครั้งนะ',
@@ -47,13 +47,13 @@ const BobChat=(()=>{
     upNo:'ยังซื้อไม่ไหวตอนนี้ ตัวที่ถูกสุดคือ {name} ราคา {cost} ขาดอีก {need} เหรียญ',
     nmp:'พลัง (ดาเมจ)',nmc:'เหรียญ (ค่าเหรียญ)',nmb:'เด้ง',nms:'เร็ว',nmn:'จำนวน (ลูกบอลเพิ่ม 1 ลูกต่อการยิง)',nmx:'คริต (โอกาสดาเมจ ×3)',
     combo:'บล็อกแตก 1 ก้อน = Combo +1 คือเลขยักษ์กลางสนาม ต้องทำก้อนต่อไปใน {T} วินาทีไม่งั้นรีเซ็ต ทุก Combo เพิ่มเหรียญ 5% เวลาหยุดเดินตอนเปลี่ยน Wave',
-    wave:'ตอนนี้ Wave {wave} สนาม {w}×{h} ขยายไปเรื่อย ๆ จนเต็ม {mw}×{mh} ทุก 5 Wave เปลี่ยนโลกใหม่ และ Wave ที่ 5 ของแต่ละโลกเป็นบอส HP ฐานเพิ่มประมาณ 8% ต่อ Wave',
+    wave:'ตอนนี้ Wave {wave} เหลือ {left} บล็อก หอสูง {rows} แถว ยิ่งไปไกลหอยิ่งยาว กล้องจะตามลูกบอล และฐานยิงเลื่อนขึ้นเองเมื่อเก็บแถวล่างหมด ทุก 5 Wave เปลี่ยนโลกใหม่ และ Wave ที่ 5 ของแต่ละโลกเป็นบอส HP ฐานเพิ่มประมาณ 8% ต่อ Wave',
     blocks:'แผ่นสีหลักของโลก = ธรรมดา, แผ่นสีเข้ม (โลกมืดเป็นสีอ่อน) = HP ×3, เหลือง = เหรียญเยอะ, แคปซูลม่วง = เด้งแรง, ส้มมีเป้าเล็ง = ระเบิด, ชมพูผ่าครึ่ง = ได้ลูกบอลเพิ่ม, ลายทางเฉียง = ทำลายไม่ได้',
     stats:'เหรียญ {coins}, Wave {wave}, Combo สูงสุด {combo}, ทำลายบล็อก {broken} ก้อน, ล้มบอส {boss} ตัว, ยิงไป {runs} รอบ',
     stuck:'ถ้าลูกบอลวนเกิน 3 วินาที เกมจะเบนเข้าหาบล็อกให้เอง หรือแตะเพื่อดึงลูกบอลก็ได้ ถ้ายังติดอยู่ กดหยุดแล้วเลือก เริ่ม Wave ใหม่ เหรียญกับอัปเกรดไม่หาย',
     sound:'กดปุ่มหยุดมุมขวาบน แล้วเปิดปิดเพลง เสียง และสั่นได้เลย',
     coins:'ได้เหรียญทุกครั้งที่ชน และได้ก้อนใหญ่ตอนบล็อกแตก แผ่นที่มีวงเหรียญ Combo ยาว ๆ และ Fever ให้เยอะกว่า ทำภารกิจก็ได้เหรียญด้วย ทุกอย่างจ่ายมากขึ้นเรื่อย ๆ ตาม Wave',
-    how:'ลากเพื่อเล็ง ปล่อยเพื่อยิง ระหว่างลูกบอลลอยอยู่ แตะตรงไหนก็ได้เพื่อดึงมันไปทางนั้น ยิงครั้งหนึ่งดึงได้ 3 ครั้ง ทำบล็อกแตกแล้วได้คืน เคลียร์บล็อกให้หมดเพื่อไปต่อ แล้วเอาเหรียญไปซื้ออัปเกรดด้านล่าง',
+    how:'ลากเพื่อเล็ง ปล่อยเพื่อยิง ไม่ต้องรอลูกบอลกลับมา รอคูลดาวน์แป๊บเดียวก็ยิงต่อได้เลย แตะเร็ว ๆ เพื่อดึงลูกบอลเข้าหานิ้ว เคลียร์บล็อกให้หมดเพื่อไปต่อ แล้วเอาเหรียญไปซื้ออัปเกรด',
     sad:'ไม่เป็นไรนะ ทุกคนมีรอบที่ไม่ดี ค่อย ๆ ไปทีละ Wave ฉันเชียร์อยู่',
     who:'ฉันชื่อ BOBAI ผู้ช่วยประจำ Bounce Factory',
     help:'ตอนนี้ฉันอยู่โหมดออฟไลน์ ถามได้เรื่องวิธีเล่น อัปเกรด Combo Fever บอส บล็อก ภารกิจ สกิน และสถิติของคุณ'}}
@@ -110,7 +110,7 @@ const BobChat=(()=>{
   const sw=stage.clientWidth,d=Math.min(window.devicePixelRatio||1,3),asp=box.w/box.h;
   if(Math.abs(sw-lastSw)>24){baseSh=0;lastSw=sw}                      /* real change of width (rotation / resize): re-baseline */
   baseSh=Math.max(baseSh,stage.clientHeight);const bh=baseSh;
-  let hh=Math.max(120,Math.min(bh*.3,230)),ww=hh*asp;if(ww>sw*.46){ww=sw*.46;hh=ww/asp}
+  let hh=Math.max(120,Math.min(bh*.3,sw>=600?330:230)),ww=hh*asp;if(ww>sw*.46){ww=sw*.46;hh=ww/asp}
   const ncw=Math.round(ww),nch=Math.round(hh);
   if(ncw!==cw||nch!==ch||cv.width!==Math.round(ncw*d)){ch=nch;cw=ncw;cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);cv.style.width=cw+'px';cv.style.height=ch+'px';scale=cv.height/box.h}
   const sink=12,left=Math.max(6,Math.round(sw*.02));
@@ -197,9 +197,8 @@ const BobChat=(()=>{
     Game Knowledge Context — built from the real constants/functions in this file (single source of truth = the code)
     ========================================================= */
  function knowledge(){
-  const ups=UP.map(u=>'- '+u.n+': ราคาเริ่ม '+u.base+', คูณ '+u.g+' ต่อเลเวล (ราคา = ปัดเศษ(ราคาเริ่ม × '+u.g+'^เลเวล)), '+(u.max?'เลเวลสูงสุด '+u.max:'ไม่มีเลเวลสูงสุด')).join('\n');
+  const ups=UP.map(u=>'- '+u.n+': ราคาเริ่ม '+u.base+', คูณ '+u.g+' ต่อเลเวล (ราคา = ปัดเศษ(ราคาเริ่ม × '+u.g+'^เลเวล)), '+'เลเวลสูงสุดตอนนี้ '+capOf(u)+' (+'+u.per+' ทุกการรีเบิร์ธ)').join('\n');
   const hp=[1,5,10,20].map(w=>'Wave '+w+' = '+baseHp(w)).join(', ');
-  const full=Math.max(Math.ceil((MAX_W-BASE_W)/EXP_W),Math.ceil((MAX_H-BASE_H)/EXP_H))+1;
   return [
   '(ข้อมูลส่วนนี้เขียนเป็นภาษาไทย ให้ตอบเป็นภาษาของผู้เล่น)',
   '## ภาพรวม',
@@ -209,17 +208,17 @@ const BobChat=(()=>{
   'ผู้สร้าง: ในโค้ดและโปรเจกต์นี้ไม่มีชื่อผู้สร้างหรือเครดิตบันทึกไว้ จึงไม่ทราบชื่อ ห้ามเดาชื่อ สิ่งที่รู้คือเกมนี้ถูกพัฒนาต่อเนื่องผ่านการสนทนากับ Claude (AI ของ Anthropic) ตามสเปคที่เจ้าของโปรเจกต์กำหนด',
   'BOBAI คือผู้ช่วยประจำเกมนี้ (ตัวคุณเอง) ภาพตัวละครมาจากไฟล์ BOBAI.png + BOBAI.xml และเสียงพูดสั้น ๆ มาจากไฟล์เสียงที่เจ้าของโปรเจกต์ให้มา',
   '## การควบคุม',
-  'แตะหน้าเปิดหนึ่งครั้งเพื่อเริ่ม จากนั้นลากนิ้วบนสนามเพื่อเล็ง (มีเส้นประบอกทางรวมการเด้งผนัง หยุดที่บล็อกแรก) ปล่อยเพื่อยิง เล็งได้เฉพาะทิศขึ้น (ต่ำสุดประมาณ 11.5° เหนือแนวนอน) ยิงใหม่ได้เมื่อลูกบอลหมดสนาม',
-  'ดึงลูกบอล: ระหว่างลูกบอลอยู่ในสนาม แตะตรงไหนก็ได้ ลูกบอลทุกลูกจะโค้งเข้าหาจุดนั้นเหมือนแม่เหล็กและเร่งขึ้นเล็กน้อย มี '+POKES+' ครั้งต่อการยิง และได้คืน 1 ครั้งทุก ๆ '+POKE_EVERY+' บล็อกที่แตก จำนวนที่เหลือดูจากจุดเล็ก ๆ ใต้ฐานยิง',
+  'แตะหน้าเปิดหนึ่งครั้งเพื่อเริ่ม จากนั้นลากนิ้วบนสนามเพื่อเล็ง (มีเส้นประบอกทางรวมการเด้งผนัง หยุดที่บล็อกแรก) ปล่อยเพื่อยิง เล็งได้เฉพาะทิศขึ้น (ต่ำสุดประมาณ 11.5° เหนือแนวนอน) ไม่ต้องรอลูกบอลกลับมา ฐานยิงคูลดาวน์เอง '+(reloadMs()/1000).toFixed(1)+' วินาที (เริ่มที่ 1.9 เร็วขึ้นตามเลเวล SPEED ต่ำสุด 0.55) แถบบนปุ่มยิงบอกความคืบหน้า ลากเล็งได้แม้ลูกบอลยังลอยอยู่ ถ้าปล่อยก่อนคูลดาวน์เสร็จ เกมจะยิงให้ทันทีที่พร้อม',
+  'ดึงลูกบอล: ระหว่างลูกบอลอยู่ในสนาม แตะเร็ว ๆ ตรงไหนก็ได้ (ลาก = เล็ง) ลูกบอลทุกลูกจะโค้งเข้าหาจุดนั้นเหมือนแม่เหล็กและเร่งขึ้นเล็กน้อย มี '+POKES+' ครั้ง ได้คืน 1 ครั้งทุกการยิง และ 1 ครั้งทุก ๆ '+POKE_EVERY+' บล็อกที่แตก จำนวนที่เหลือดูจากจุดเล็ก ๆ ใต้ฐานยิง',
   'ปุ่ม Launch หรือ Space ยิงตามทิศที่เล็งล่าสุด, Auto ยิงซ้ำเอง, Goals ภารกิจ, Skins สกินลูกบอล, BOBAI เปิดแชท, ปุ่มอัปเกรด 6 ปุ่มด้านล่าง แตะซื้อ 1 เลเวล กดค้างซื้อต่อเนื่อง เส้นที่ขอบล่างของปุ่มบอกว่าใกล้ซื้อได้แค่ไหน ปุ่มเปลี่ยนเป็นสีหลักของโลกเมื่อเงินพอ',
   'ปุ่มหยุดมุมขวาบน (Esc/P): Resume, Music, Sound, Vibration, ภาษา English/ไทย และ Restart wave (สุ่มบล็อกใหม่ใน Wave เดิม เหรียญและอัปเกรดไม่หาย กดซ้ำเพื่อยืนยัน) เกมหยุดเองเมื่อสลับแท็บ เปิดแชท หรือเปิดหน้าภารกิจ/สกิน',
   '## ฟิสิกส์',
-  'ไม่มีแรงโน้มถ่วงกับลูกบอล ลูกรัศมี 9px เด้งผนังซ้าย ขวา บน และบล็อก ลูกบอลไม่ชนกันเอง ตกด้านล่างคือเสียลูกนั้น เมื่อเสียครบทุกลูก Combo รีเซ็ต มีได้พร้อมกันสูงสุด '+MAX_BALLS+' ลูก คำนวณจุดชนแบบต่อเนื่อง ลูกจึงไม่ทะลุบล็อก และสะท้อนแบบกระจก เส้นเล็งจึงตรงกับทางที่ลูกไปจริง',
+  'ไม่มีแรงโน้มถ่วงกับลูกบอล ลูกรัศมี 9px เด้งผนังซ้าย ขวา บน และบล็อก ลูกบอลไม่ชนกันเอง ตกด้านล่างคือเสียลูกนั้น มีได้พร้อมกันสูงสุด '+MAX_BALLS+' ลูก คำนวณจุดชนแบบต่อเนื่อง ลูกจึงไม่ทะลุบล็อก และสะท้อนแบบกระจก เส้นเล็งจึงตรงกับทางที่ลูกไปจริง',
   'ชนบล็อกแบบเฉียงจะติดสปินเล็กน้อย ทำให้วิถีโค้งแล้วค่อย ๆ หาย ความเร็วจะค่อย ๆ กลับสู่ค่าของ SPEED เสมอ BOUNCE คือสัดส่วนความเร็วที่เหลือหลังชน หางลูกบอลต่างกันตามสกิน ยาวขึ้นตาม Combo และ Fever (สวยงามอย่างเดียว) ถ้าลูกไหนไม่ทำความเสียหาย 3 วินาที เกมจะค่อย ๆ เบนไปหาบล็อกใกล้สุดให้',
   '## บล็อก (แยกชนิดด้วยสีและลาย ขนาดคงที่ 50×26)',
   'แผ่นสีหลักของโลก = ธรรมดา (~56%), แผ่นสีเข้ม (ในโลกมืดเป็นสีอ่อน) = Heavy HP ×3 (~14%), สีเหลืองมีวงเหรียญ = Coin เหรียญเยอะ (~10%), แคปซูลสีม่วงมีเส้นโค้งสองข้าง = Bouncy เด้งแรงและเร่งลูกเป็นราว 1.5 เท่าของความเร็วปกติชั่วครู่ (~8%), สีส้มมีเป้าเล็ง = ระเบิด แตกแล้วทำดาเมจ 4 เท่ารัศมี '+BOOM_R+'px ต่อเนื่องกันได้ (~5% ตั้งแต่ Wave 3), สีชมพูผ่าครึ่ง = แยกร่าง แตกแล้วได้ลูกบอลเพิ่ม 1 ลูก (~3% ตั้งแต่ Wave 2), ลายทางเฉียงไม่มีตัวเลข = ทำลายไม่ได้ ตัวเลขคือ HP เส้นใต้ตัวเลขคือสัดส่วน HP ที่เหลือ สูงสุด '+MAX_BLOCKS+' บล็อกต่อ Wave',
   '## Wave, โลก และบอส',
-  'HP ฐาน = max(2, ปัดเศษ(2 × 1.08^(Wave−1))) ตัวอย่าง: '+hp+' เคลียร์ Wave = ทำลายบล็อกที่ทำลายได้หมด แล้วแผ่นปิดเลื่อนมาชนกัน เปลี่ยนด่าน แล้วเปิดใหม่ สนามขยายจาก '+BASE_W+'×'+BASE_H+' ทีละ +'+EXP_W+'×+'+EXP_H+' จนเต็ม '+MAX_W+'×'+MAX_H+' ที่ Wave '+full,
+  'HP ฐาน = max(2, ปัดเศษ(2 × 1.08^(Wave−1))) ตัวอย่าง: '+hp+' เคลียร์ Wave = ทำลายบล็อกที่ทำลายได้หมด แล้วแผ่นปิดเลื่อนมาชนกัน เปลี่ยนด่าน แล้วเปิดใหม่ ด่านเป็นหอสูงที่ยาวขึ้นทุก Wave: Wave 1 มี '+rowsFor(1)+' แถว, Wave 11 '+rowsFor(11)+' แถว, Wave 21 '+rowsFor(21)+' แถว สูงสุด 60 แถว กล้องตามลูกบอล แถบเล็กขอบขวาคือแผนที่ทั้งหอ พอเก็บแถวล่างหมด ฐานยิงจะเลื่อนขึ้นไปเอง ความกว้างสนามขึ้นกับจอ (มือถือ 6 ช่อง, iPad 8 ช่องขึ้นไป)',
   'โลกเปลี่ยนทุก 5 Wave วนไป: Sky/ท้องฟ้า (ฟ้า), Garden/สวน (เขียว), Dusk/ยามค่ำ (มืด ฟ้าสด), Peach/พีช (พีชกับเขียวน้ำทะเล), Plum/ลูกพลัม (มืด ม่วง) ทุก Wave ที่หาร 5 ลงตัวเป็นบอสเลนส์เดียว ชื่อตามลำดับ Monolith, Overcast, Eclipse, Glacier, Bedrock',
   'บอส HP = HP ฐาน × (35 + 4×Wave) เช่น Wave 5 = '+bossHp(5)+', Wave 10 = '+bossHp(10)+' วงแหวนรอบเลนส์คือเลือดที่เหลือ เลื่อนซ้ายขวา สร้างบล็อกช่วยทุก ~'+BOSS_SPIT+' วินาที เลือดต่ำกว่า 40% จะเร็วขึ้น บอสล้มแล้วบล็อกที่เหลือแตกหมด',
   '## Fever',
@@ -229,9 +228,11 @@ const BobChat=(()=>{
   'ทุกครั้งที่ทำดาเมจได้ max(1, floor(ค่าเหรียญ × ตัวคูณ × (ทอง ? 3 : 1))) บล็อกแตกได้โบนัส HP สูงสุด × ค่าเหรียญ × ตัวคูณ × (ทอง 4, บอส 0.7, อื่น ๆ 1.5) ตัวคูณ = (1 + Combo×0.05) × (Fever ? 2 : 1) × ตัวคูณ Wave × โบนัสสกิน',
   '## อัปเกรด (มี 6 อย่าง)',
   ups,
-  'ผลต่อเลเวล: POWER ดาเมจ 1 + 0.75×Lv, SPEED ความเร็ว 8 + 0.5×Lv, BOUNCE ค่าเด้ง 0.86 + 0.02×Lv, COIN ค่าเหรียญ 1 + 0.5×Lv, BALLS ยิงเพิ่มครั้งละ +1 ลูกต่อเลเวล, CRIT โอกาสดาเมจ ×3 เลเวลละ 4%',
+  'ผลต่อเลเวล: POWER ดาเมจ 1 + 0.75×Lv, SPEED ความเร็ว 8 + 0.5×Lv (หลัง Lv 12 เพิ่มทีละ 0.2) และคูลดาวน์ยิงเร็วขึ้น, BOUNCE เก็บความเร็วหลังชนมากขึ้น (ตอนนี้ '+Math.round(rest()*100)+'%), COIN ค่าเหรียญ 1 + 0.5×Lv, BALLS ยิงเพิ่มครั้งละ +1 ลูกต่อเลเวล, CRIT โอกาสดาเมจ ×3 เลเวลละ 4% สูงสุด 50% หลัง Lv 12 ตัวคูณคริตเพิ่มเลเวลละ 0.25',
+  '## รีเบิร์ธ',
+  'ปุ่มรูปเปลวไฟมุมขวาบน รีเบิร์ธครั้งแรกต้องผ่าน Wave 15 ครั้งต่อไปเพิ่มทีละ 5 (20, 25, ...) ตอนนี้รีเบิร์ธแล้ว '+save.rb+' ครั้ง ครั้งหน้าต้องผ่าน Wave '+rbNeed()+' เริ่มใหม่: เหรียญ อัปเกรด ภารกิจ Wave กลับเป็น 1 ได้: เหรียญทุกทาง ×2 หลังครั้งแรก, ×3 หลังครั้งที่สอง ไปเรื่อย ๆ และเลเวลสูงสุดของทุกอัปเกรดเพิ่มขึ้น สกิน ลูกที่ออกแบบเอง และสถิติไม่หาย',
   '## Combo',
-  'บล็อกแตก 1 ก้อน = Combo +1 ต้องทำก้อนต่อไปภายใน '+COMBO_T+' วินาที ตัวเลขยักษ์กลางสนามคือ Combo สีที่ลดลงคือเวลาที่เหลือ โบนัสเหรียญ 5% ต่อ Combo ตัวเลขตกลงมากระแทกสนามทุกครั้งที่เพิ่ม ทุก ๆ x10 จะแรงเป็นพิเศษ และล้มลงเมื่อ Combo หลุด เกมเข้าสโลว์โมชั่นตอนบล็อกสุดท้ายกำลังจะแตก ตอนล้มบอส ตอนเปิด Fever และทุก x10 ตั้งแต่ x20 (ปิดได้ด้วย ลดการเคลื่อนไหว) เวลาหยุดเดินตอนเปลี่ยน Wave',
+  'บล็อกแตก 1 ก้อน = Combo +1 ต้องทำก้อนต่อไปภายใน '+COMBO_T+' วินาที ตัวเลขยักษ์กลางสนามคือ Combo สีที่ลดลงคือเวลาที่เหลือ โบนัสเหรียญ 5% ต่อ Combo สูงสุด +300% ที่ x60 ยิ่ง Combo สูงเวลายิ่งสั้นลง (ต่ำสุด 1.2 วินาที) ตัวเลขตกลงมากระแทกสนามทุกครั้งที่เพิ่ม ทุก ๆ x10 จะแรงเป็นพิเศษ และล้มลงเมื่อ Combo หลุด เกมเข้าสโลว์โมชั่นตอนบล็อกสุดท้ายกำลังจะแตก ตอนล้มบอส ตอนเปิด Fever และทุก x10 ตั้งแต่ x20 (ปิดได้ด้วย ลดการเคลื่อนไหว) เวลาหยุดเดินตอนเปลี่ยน Wave',
   '## ภารกิจและสกิน',
   'ภารกิจมีทีละ 3 อย่าง (ทำลายบล็อก, Combo, ดึงลูกบอล, ผ่าน Wave, บอส, Fever, หาเหรียญ) สำเร็จแล้วกด Claim รับเหรียญและได้ภารกิจใหม่ที่ยากขึ้น สกินลูกบอล '+SKINS.length+' แบบ ราคา '+SKINS.map(k=>k.cost).join(', ')+' เหรียญ แต่ละแบบให้โบนัสเหรียญที่ Wave 1 เท่ากับ '+SKINS.map(k=>k.id==='custom'?'ทำเอง = โบนัสสูงสุดที่มี':Math.round(k.bonus*100)+'%').join(', ')+' และโบนัสโตขึ้น 10% ของค่าเดิมทุก Wave จนสูงสุด 3 เท่าที่ Wave 21 ไม่เพิ่มดาเมจ',
   'ออกแบบลูกบอลเอง: กดปุ่มสกิน แล้วกดแถว ออกแบบเอง เลือกสีลูกบอล สีลาย สีหาง ด้วยตัวเลือกสีของเกม หรือพิมพ์รหัสสี มีลาย 6 แบบ ฟรี รางวัลภารกิจก็เพิ่มตาม Wave และโบนัสสกินเช่นกัน',
@@ -241,8 +242,8 @@ const BobChat=(()=>{
   ].join('\n');
  }
  function live(){
-  const ups=UP.map(u=>{const lv=save.lv[u.k],mx=u.max&&lv>=u.max;return u.n+' Lv '+lv+(mx?' (MAX)':' ราคาถัดไป '+cost(u))}).join(', ');
-  return 'เหรียญ '+Math.floor(save.coins)+' | Wave '+hudWave+' | สนามตอนนี้ '+Math.round(W)+'×'+Math.round(H)+' | Combo ตอนนี้ '+combo+' (สูงสุดในรอบนี้ '+best+', สถิติที่บันทึก '+save.st.combo+') | บล็อกที่ทำลายได้เหลือ '+alive+' | บล็อกที่ทำลายไปแล้วรวม '+save.st.broken+' | ลูกที่ตกไปแล้ว '+save.st.runs+' | บอสที่ล้มแล้ว '+save.st.boss+' | สกิน '+save.skin+(save.skin==='custom'?' '+JSON.stringify(save.custom):'')+' | ตัวคูณเหรียญ ×'+rate().toFixed(2)+' | ลูกต่อการยิง '+nBalls()+' | เกจ Fever '+Math.round(fever*100)+'% | ภารกิจ: '+save.goals.map(g=>gt('g_'+g.id,{n:g.n})+' '+g.p+'/'+g.n).join(', ')+' | '+ups+' | ดาเมจต่อชน '+(+dmg().toFixed(2))+' | ความเร็วเป้าหมาย '+(+spd().toFixed(2))+' | ค่าเด้ง '+rest().toFixed(2)+' | ค่าเหรียญ '+(+cval().toFixed(2))+' | AUTO '+(auto?'เปิด':'ปิด')+' | เพลง '+(save.set.m?'เปิด':'ปิด')+' เสียงเอฟเฟกต์ '+(save.set.s?'เปิด':'ปิด');
+  const ups=UP.map(u=>{const lv=save.lv[u.k],mx=isMax(u);return u.n+' Lv '+lv+(mx?' (MAX)':' ราคาถัดไป '+cost(u))}).join(', ');
+  return 'เหรียญ '+Math.floor(save.coins)+' | Wave '+hudWave+' | สนามตอนนี้ '+Math.round(W)+'×'+Math.round(H)+' | Combo ตอนนี้ '+combo+' (สูงสุดในรอบนี้ '+best+', สถิติที่บันทึก '+save.st.combo+') | บล็อกที่ทำลายได้เหลือ '+alive+' | บล็อกที่ทำลายไปแล้วรวม '+save.st.broken+' | ลูกที่ตกไปแล้ว '+save.st.runs+' | บอสที่ล้มแล้ว '+save.st.boss+' | สกิน '+save.skin+(save.skin==='custom'?' '+JSON.stringify(save.custom):'')+' | ตัวคูณเหรียญ ×'+rate().toFixed(2)+' | ลูกต่อการยิง '+nBalls()+' | เกจ Fever '+Math.round(fever*100)+'% | ภารกิจ: '+save.goals.map(g=>gt('g_'+g.id,{n:g.n})+' '+g.p+'/'+g.n).join(', ')+' | '+ups+' | ดาเมจต่อชน '+(+dmg().toFixed(2))+' | ความเร็วเป้าหมาย '+(+spd().toFixed(2))+' | ค่าเด้ง '+rest().toFixed(2)+' | ค่าเหรียญ '+(+cval().toFixed(2))+' | รีเบิร์ธ '+save.rb+' ครั้ง ครั้งหน้าต้องผ่าน Wave '+rbNeed()+(rbReady()?' (พร้อมแล้ว)':'')+' | AUTO '+(auto?'เปิด':'ปิด')+' | เพลง '+(save.set.m?'เปิด':'ปิด')+' เสียงเอฟเฟกต์ '+(save.set.s?'เปิด':'ปิด');
  }
  const PERSONA='You are BOBAI, the in-game assistant of the mobile arcade game Bounce Factory (a round-headed white cartoon character). Personality: bright, friendly, concise.\n'+
  'LANGUAGE: reply in the language the player writes in. If it is unclear, use the selected language: {LANG}.\n'+
