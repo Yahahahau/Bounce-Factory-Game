@@ -78,7 +78,7 @@ body.chatting #ov{display:none}
 #chClose svg,.ib svg{stroke:currentColor}
 .ib{border:0;border-radius:50%;corner-shape:round;color:var(--st);background:linear-gradient(var(--s0),var(--s1))}
 #chSetBtn[aria-expanded=true] svg{stroke:currentColor}
-.bar-title{background:none;border:0;box-shadow:none;padding:0 4px;color:var(--tx)}.bar-title svg{stroke:currentColor}.bar-title b{letter-spacing:-.01em;font-size:20px;font-weight:600}.bar-title .ai{background:var(--k1);color:var(--kt);letter-spacing:0;font-size:11px;font-weight:600}
+.bar-title{background:none;border:0;box-shadow:none;padding:0 4px;color:var(--tx)}.bar-title svg{stroke:currentColor}.bar-title b{letter-spacing:-.01em;font-size:20px;font-weight:600}.bar-title .ai{background:var(--main);color:var(--kt);letter-spacing:0;font-size:11px;font-weight:600}
 #chSet{border:0;border-radius:22px;corner-shape:round;padding:12px;background:var(--frame);color:var(--tx);box-shadow:0 24px 50px -8px var(--lo),0 -4px 12px var(--hi),inset 0 1px 0 var(--hi)}
 .set-h{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--dim)}.set-sep{background:color-mix(in srgb,var(--tx) 12%,transparent)}
 .set-row,.lrow{color:var(--tx);font-weight:500}.lrow.on{color:var(--tx);font-weight:600}.lrow svg{stroke:currentColor}.set-row:active,.lrow:active{background:color-mix(in srgb,var(--tx) 7%,transparent)}

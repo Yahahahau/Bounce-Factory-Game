@@ -20,16 +20,16 @@ const TXT={
   up_p:'Power',up_s:'Speed',up_b:'Bounce',up_c:'Coins',up_n:'Balls',up_x:'Crit',
   g_break:'Break {n} blocks',g_combo:'Reach combo x{n}',g_poke:'Pull the ball {n} times',g_wave:'Clear {n} waves',g_boss:'Knock out a boss',g_fever:'Set off fever x{n}',g_coin:'Earn {n} coins',
   claim:'Claim {n}',reward:'Pays {n}',goalDone:'Goal done',wear:'Wear',wearing:'Wearing',buy:'Buy {n}',
-  sk_gold:'Onyx',sk_egg:'Pearl',sk_eye:'Lens',sk_rice:'Half',sk_donut:'Ring',sk_melon:'Stripe',sk_moon:'Moon',sk_disco:'Facet',
-  w0:'Porcelain',w1:'Fog',w2:'Graphite',w3:'Snow',w4:'Slate',b0:'Monolith',b1:'Overcast',b2:'Eclipse',b3:'Glacier',b4:'Bedrock'},
+  sk_gold:'Cherry',sk_egg:'Pearl',sk_eye:'Lens',sk_rice:'Half',sk_donut:'Ring',sk_melon:'Stripe',sk_moon:'Moon',sk_disco:'Facet',
+  w0:'Sky',w1:'Garden',w2:'Dusk',w3:'Peach',w4:'Plum',b0:'Monolith',b1:'Overcast',b2:'Eclipse',b3:'Glacier',b4:'Bedrock'},
  th:{launch:'ยิง',auto:'ออโต้',goals:'ภารกิจ',skins:'สกิน',pause:'หยุด',paused:'พักก่อน',resume:'เล่นต่อ',restart:'เริ่ม Wave ใหม่',sure:'กดอีกครั้งเพื่อเริ่มใหม่',music:'เพลง',sound:'เสียง',haptic:'สั่น',language:'ภาษา',on:'เปิด',off:'ปิด',close:'ปิด',
   tap:'แตะเพื่อเริ่ม',hintAim:'ลากเพื่อเล็ง ปล่อยเพื่อยิง',hintPoke:'แตะตรงไหนก็ได้เพื่อดึงลูกบอล',
   wave:'Wave {n}',clear:'ผ่าน Wave {n}',boss:'บอส',bossUp:'{name} มาแล้ว',bossDown:'ล้ม{name}ได้แล้ว',fever:'Fever',rainbow:'คอมโบ 10',max:'เต็ม',lv:'Lv {n}',crit:'คริต',costs:'{name} เลเวล {n} ราคา {c}',
   up_p:'พลัง',up_s:'เร็ว',up_b:'เด้ง',up_c:'เหรียญ',up_n:'จำนวน',up_x:'คริต',
   g_break:'ทำลายบล็อก {n} ก้อน',g_combo:'ทำคอมโบ x{n}',g_poke:'ดึงลูกบอล {n} ครั้ง',g_wave:'ผ่าน {n} Wave',g_boss:'น็อกบอส {n} ตัว',g_fever:'เปิด Fever {n} ครั้ง',g_coin:'หาเหรียญ {n} เหรียญ',
   claim:'รับ {n}',reward:'ได้ {n}',goalDone:'ภารกิจสำเร็จ',wear:'ใส่',wearing:'ใส่อยู่',buy:'ซื้อ {n}',
-  sk_gold:'นิล',sk_egg:'ไข่มุก',sk_eye:'เลนส์',sk_rice:'ครึ่ง',sk_donut:'วงแหวน',sk_melon:'ลายทาง',sk_moon:'จันทร์',sk_disco:'เหลี่ยม',
-  w0:'พอร์ซเลน',w1:'หมอก',w2:'กราไฟต์',w3:'หิมะ',w4:'หินชนวน',b0:'โมโนลิธ',b1:'โอเวอร์แคสต์',b2:'อีคลิปส์',b3:'เกลเชียร์',b4:'เบดร็อก'}
+  sk_gold:'เชอร์รี',sk_egg:'ไข่มุก',sk_eye:'เลนส์',sk_rice:'ครึ่ง',sk_donut:'วงแหวน',sk_melon:'ลายทาง',sk_moon:'จันทร์',sk_disco:'เหลี่ยม',
+  w0:'ท้องฟ้า',w1:'สวน',w2:'ยามค่ำ',w3:'พีช',w4:'ลูกพลัม',b0:'โมโนลิธ',b1:'โอเวอร์แคสต์',b2:'อีคลิปส์',b3:'เกลเชียร์',b4:'เบดร็อก'}
 };
 const gt=(k,p)=>String((TXT[BobChat.lang]||TXT.en)[k]??TXT.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>p&&x in p?p[x]:m);
 const calm=()=>BobChat.settings.motion;                 /* "Reduce motion": no shake, slow motion or sweeps */

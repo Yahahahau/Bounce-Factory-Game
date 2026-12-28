@@ -19,12 +19,10 @@ const ImpactManager=(()=>{
   list.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   frames=list;return frames.length>0;
  }
- /* greyscale copy made with blending only, so it also works from file:// where pixels cannot be read */
- function mono(im){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);return c}
  function load(){
   try{
    const P=ASSET_PATHS.sprites.impact;
-   Assets.sheet(P).then(([xml,im])=>{if(parseAtlas(xml,im)){img=mono(im);ready=true}}).catch(()=>{});
+   Assets.sheet(P).then(([xml,im])=>{if(parseAtlas(xml,im)){img=im;ready=true}}).catch(()=>{});
   }catch(e){}
  }
  /* surface normal always points from the obstacle towards the ball */
