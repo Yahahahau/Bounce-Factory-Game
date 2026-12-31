@@ -151,6 +151,21 @@ body.chatting #ov,body.sheeting #ov{display:none}
 .rb-caps div{display:flex;align-items:baseline;gap:7px;padding:8px 12px;border-radius:14px;background:var(--field)}.rb-caps span{flex:1;font-size:13px;color:var(--dim)}.rb-caps i{font-style:normal;font-size:14px;color:var(--dim)}.rb-caps b{font-size:18px;font-weight:700}
 .rb-note{padding:0 4px}.rb-go{min-height:56px;font-size:18px;width:100%}.rb-go:not(:disabled){--s0:#ff5c8d;--s1:var(--hot);--edge:#b3123f;--st:#fff}
 
+/* ---------- account and saves ---------- */
+#acBtn{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px 8px 8px;margin-bottom:6px;border-radius:20px;background:var(--field)}#acBtn:active{transform:scale(.98)}
+.ac-face{flex:none}.ac-tx{display:flex;flex-direction:column;min-width:0;flex:1}.ac-tx b{font-size:16px;line-height:1.35;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ac-tx span{font-size:13px;line-height:1.45;color:var(--dim);overflow-wrap:anywhere}
+.ac-st.ok{color:color-mix(in srgb,#1fb765 72%,var(--tx))}.ac-st.off,.ac-st.err,.ac-st.clash,.ac-st.expired{color:color-mix(in srgb,var(--hot) 80%,var(--tx))}
+#sheet section{margin-bottom:var(--kb,0px)!important}#shBody.account{display:flex;flex-direction:column;gap:14px}
+.ac-me{display:flex;align-items:center;gap:14px}.ac-me .ac-tx b{font-size:20px}.ac-me .ac-tx span{font-size:14px}
+.ac-seg{min-height:46px}.ac-form{display:flex;flex-direction:column;gap:12px}.ac-f span{display:block;font-size:14px;font-weight:600;padding:0 4px 5px}
+.ac-f input,.ac-code textarea{width:100%;border:0;border-radius:16px;padding:0 16px;height:50px;font:500 16px/1.4 Anuphan,system-ui,sans-serif;color:var(--tx);background:var(--field);user-select:text;-webkit-user-select:text}.ac-code textarea{height:auto;padding:12px 16px;font-size:14px;resize:none;margin-bottom:10px}
+.ac-go{width:100%;min-height:52px;font-size:17px;margin-top:2px}.ac-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ac-b{min-height:48px;padding:8px 14px;border-radius:16px;font-weight:600;font-size:15px;line-height:1.3;background:var(--field)}.ac-b:active,.ac-link:active{transform:scale(.97)}.ac-b.warn{background:var(--hot);color:#fff}
+.ac-link{align-self:center;min-height:44px;padding:6px 16px;font-size:14px;font-weight:600;color:var(--dim)}.ac-link.warn{color:color-mix(in srgb,var(--hot) 80%,var(--tx))}.ac-b:disabled,.ac-link:disabled{opacity:.5}
+.ac-msg{padding:11px 16px;border-radius:16px;font-size:14px;line-height:1.5;background:color-mix(in srgb,var(--main) 14%,var(--frame))}.ac-msg.bad{background:color-mix(in srgb,var(--hot) 15%,var(--frame))}.ac-lead{font-size:16px;font-weight:600;line-height:1.5}
+.ac-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ac-pick{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px 10px;border-radius:22px;background:var(--field);text-align:center}.ac-pick h3{font-size:14px;font-weight:600}.ac-pick b{font-size:20px;font-weight:700}.ac-pick span{font-size:14px}.ac-pick .ac-t{font-size:12px;color:var(--dim)}.ac-pick .ac-b{width:100%;margin-top:8px;background:var(--frame)}.ac-pick .ac-b.warn{background:var(--hot)}
+.ac-code summary{font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center;padding:0 4px;cursor:pointer;list-style:none}.ac-code summary::-webkit-details-marker{display:none}.ac-code summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.ac-code[open] summary::after{transform:rotate(225deg)}
+
 @media (max-width:370px){.row{grid-template-columns:1fr 1fr 132px 1fr 1fr}#go{font-size:17px}}
 @media (max-height:720px){#shBody.maker{gap:9px}.mk-prev{height:74px}.mk-sv{height:112px}#sheet.making header{padding-bottom:6px}#sheet.making section{padding-top:10px}}
 @media (max-height:660px) and (orientation:portrait){#go{height:48px}.tool .gx-knob{width:40px;height:40px}.up .gx-key{height:44px;margin-bottom:4px}.up svg{top:5px}.ups{margin-top:8px}#hint{bottom:92px}#card .pl{font-size:9px;margin-bottom:16px}body:not(.awake) #card .pl{font-size:12px}}

@@ -70,6 +70,9 @@ function toggles(){
  for(const b of $('#lang').querySelectorAll('button'))b.classList.toggle('on',b.dataset.l===BobChat.lang);
 }
 $('#pz').onclick=()=>{AU.play('click',.8);if(started)setPause(true)};
+$('#acBtn').onclick=()=>openSheet('account');
+/* the on-screen keyboard must not cover the sheet's text boxes */
+if(window.visualViewport){const vv=visualViewport,f=()=>document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+'px');vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}
 $('#rsm').onclick=()=>{AU.play('click',.8);setPause(false)};
 prs.onclick=()=>{AU.play('click',.8);if(runDirty&&!prs.classList.contains('warn')){prs.classList.add('warn');prs.textContent=gt('sure');clearTimeout(rsT);rsT=setTimeout(rsOff,2400);return}clearTimeout(rsT);rsOff();setPause(false);restart()};
 $('#tm').onclick=()=>{AU.toggle('m');toggles()};$('#ts').onclick=()=>{AU.toggle('s');toggles();AU.play('click',.8)};
@@ -86,7 +89,7 @@ addEventListener('keydown',e=>{
 function claimGoal(i){const g=save.goals[i],r=goalPay(g);AU.play('buy',.9,1.2);buzz(20);save.tier[g.id]=(save.tier[g.id]||0)+1;save.coins+=r;dirty=true;save.goals.splice(i,1);save.goals.splice(i,0,newGoal());persist();badge();return r}
 let sheetTab=null,sheetPaused=false;
 function openSheet(tab){
- if(!started)return;AU.play('click',.8);if(!paused){setPause(true);sheetPaused=true}sheetTab=tab;document.body.classList.add('sheeting');$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');fillSheet();
+ if(!started)return;AU.play('click',.8);if(!paused){setPause(true);sheetPaused=true}sheetTab=tab;if(tab==='account')Account.opened();document.body.classList.add('sheeting');$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');fillSheet();
 }
 function closeSheet(){
  if(!sheetTab)return;AU.play('click',.8);sheetTab=null;if(Maker.open)Maker.show(false);$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');document.body.classList.remove('sheeting');if(sheetPaused){sheetPaused=false;setPause(false)}
@@ -101,6 +104,7 @@ function fillSheet(){
  const body=$('#shBody');body.textContent='';body.className=sheetTab;$('#shTitle').textContent=gt(Maker.open?'make':sheetTab);
  if(Maker.open){Maker.fill(body);return}
  if(sheetTab==='rebirth'){fillRebirth(body);return}
+ if(sheetTab==='account'){Account.fill(body);return}
  body.append(el('p','note',sheetTab==='goals'?gt('payNote',{n:x1(rate())}):gt('skinNote')));
  if(sheetTab==='skins')body.append(makeRow());
  if(sheetTab==='goals')save.goals.forEach((g,i)=>{
@@ -127,7 +131,7 @@ function gameTexts(){                                         /* called whenever
  for(const e of document.querySelectorAll('[data-g]'))e.textContent=gt(e.dataset.g);
  for(const e of document.querySelectorAll('[data-gl]'))letters(e,gt(e.dataset.gl));if(!started||card)fillCard();
  for(const e of document.querySelectorAll('[data-ga]')){e.setAttribute('aria-label',gt(e.dataset.ga));e.title=gt(e.dataset.ga)}
- UP.forEach((u,i)=>{keys[i].nm.textContent=gt('up_'+u.k);keys[i].lv.textContent=''});rsOff();toggles();hint();uiWave=0;dirty=true;if(sheetTab)fillSheet();
+ UP.forEach((u,i)=>{keys[i].nm.textContent=gt('up_'+u.k);keys[i].lv.textContent=''});rsOff();toggles();hint();Account.row();uiWave=0;dirty=true;if(sheetTab)fillSheet();
 }
 
 /* ---------- HUD ---------- */
@@ -137,12 +141,12 @@ function uiFrame(dt,now){
  if(coinsShown!==save.coins){const d=save.coins-coinsShown;coinsShown=Math.abs(d)<.5?save.coins:coinsShown+d*(1-Math.exp(-Math.min(dt,100)/110))}
  const t=fmt(coinsShown);if(t!==uiTxt){uiTxt=t;coinsEl.textContent=t}
  goFrame();
- if((hintT+=dt)>400){hintT=0;hint()}
+ if((hintT+=dt)>400){hintT=0;hint();if(Account.waiting()&&started&&phase==='play'&&!paused&&!sheetTab&&!BobChat.isOpen())openSheet('account')}
  if(!dirty||now-uiT<90)return;uiT=now;dirty=false;drawKeys();rbBadge();const rt=gt('rate',{n:x1(rate())});if(rateEl.textContent!==rt)rateEl.textContent=rt;
  if(uiWave!==hudWave){uiWave=hudWave;if(!calm()&&rateEl.textContent)rateEl.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.34,1.56,.64,1)'});waveEl.textContent=gt('wave',{n:hudWave});const s=(hudWave-1)%5;[...track.children].forEach((e,i)=>{e.classList.toggle('done',i<s);e.classList.toggle('now',i===s)})}
 }
 
 /* ---------- Start ---------- */
-theme();setArea(areaFor(wave),false);spawnWave();new ResizeObserver(resize).observe(cv);resize();BobChat.setTexts();badge();BobChat.headIcon($('#bobIcon'));requestAnimationFrame(frame);
+theme();setArea(areaFor(wave),false);spawnWave();new ResizeObserver(resize).observe(cv);resize();BobChat.setTexts();badge();BobChat.headIcon($('#bobIcon'));requestAnimationFrame(frame);Account.boot();
 /* canvas text needs the font before the first big letters are drawn */
 if(document.fonts)Promise.all(['500 20px "Anuphan"','700 14px "Anuphan"'].map(f=>document.fonts.load(f,'Aก'))).catch(()=>{});

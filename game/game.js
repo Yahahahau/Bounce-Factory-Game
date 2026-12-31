@@ -405,3 +405,11 @@ function drawCoins(now,dt){
   const x=u*u*(fx_+o.sx*sc)+2*u*e*(fx_+o.mx*sc)+e*e*B.x,y=u*u*(fy_+o.sy*sc)+2*u*e*(fy_+o.my*sc)+e*e*B.y,r=(9.5*sc*u+B.r*e)*(.55+.45*Math.min(1,t*6)+.4*Math.sin(t*3.1416));
   coin(x,y,r,o.a+t*o.s,(.5+o.b)*Math.sin(t*3.1416)+.14,o.c*u,Math.min(1,(1-t)*12))}});
 }
+
+/* swap in another save (cloud, transfer code, signing out) without reloading the page */
+function applySave(d){
+ const keep={...save.set};save=readSave(d);if(!d)save.set=keep;save.goals=save.goals.filter(g=>GOALS[g.id]);while(save.goals.length<3)save.goals.push(newGoal());if(!SKINS.some(k=>k.id===save.skin))save.skin='gold';
+ wave=save.st.wave;combo=comboT=best=fever=feverT=0;balls=[];births=[];booms.length=0;dead.length=0;lk=-1;reload=0;queued=false;pokes=POKES;boss=null;slowOff();numReset();fxClear();
+ if(started)buildWave();else{WD=WORLDS[worldIdx(wave)];theme();setArea(areaFor(wave));hudWave=wave;spawnWave();camHome()}
+ lidT=started?0:lidT;dirty=true;badge();toggles();AU.syncMusic&&AU.syncMusic();hint();Account.row();
+}
